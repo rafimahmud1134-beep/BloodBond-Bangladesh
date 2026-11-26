@@ -1,0 +1,14 @@
+{
+  "name": "blood-donor-finder-system",
+  "version": "1.0.0",
+  "description": "Blood Donor Finder System - Full Stack & HTML Directory",
+  "scripts": {
+    "dev": "npm --prefix BloodBank run dev",
+    "build": "npm --prefix BloodBank run build",
+    "start": "npm --prefix BloodBank run start",
+    "test": "npm --prefix BloodBank run test",
+    "seed": "node BloodBank/scripts/seed.mjs",
+    "add:donors": "node BloodBank/scripts/add-100-users.mjs && node BloodBank/scripts/sync-all-donors.mjs && node BloodBank/scripts/generate-html-page.mjs",
+    "html": "cmd.exe /c start index.html"
+  }
+}

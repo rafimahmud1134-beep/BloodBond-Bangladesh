@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blood Donor Finder System | Bangladesh Nationwide Directory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #dc2626;
+      --primary-dark: #991b1b;
+      --primary-light: #fee2e2;
+      --primary-hover: #b91c1c;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --surface-border: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --text-subtle: #94a3b8;
+      --success: #16a34a;
+      --success-light: #dcfce7;
+      --warning: #f59e0b;
+      --warning-light: #fef3c7;
+      --danger: #ef4444;
+      --badge-blood: #dc2626;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-full: 9999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: #f1f5f9;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Banner / VS Code Alert */
+    .vscode-banner {
+      background: linear-gradient(90deg, #1e293b, #0f172a);
+      color: #f8fafc;
+      padding: 10px 20px;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #334155;
+    }
+    .vscode-banner .badge {
+      background: #3b82f6;
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      margin-right: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .vscode-banner a, .vscode-banner button {
+      color: #38bdf8;
+      text-decoration: none;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .vscode-banner button:hover {
+      background: #38bdf8;
+      color: #0f172a;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--surface-border);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #ef4444, #991b1b);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
+      color: white;
+      font-size: 24px;
+    }
+    .brand-text h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-text h1 span {
+      color: var(--primary);
+    }
+    .brand-text p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1px solid transparent;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
+    }
+    .btn-outline {
+      background: white;
+      border-color: var(--surface-border);
+      color: var(--text-main);
+    }
+    .btn-outline:hover {
+      background: var(--surface-subtle);
+      border-color: #cbd5e1;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px;
+      width: 100%;
+      flex: 1;
+    }
+
+    /* Stats Section */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      background: var(--surface);
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--surface-border);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+    .stat-icon.red { background: #fee2e2; color: #dc2626; }
+    .stat-icon.green { background: #dcfce7; color: #16a34a; }
+    .stat-icon.blue { background: #e0f2fe; color: #0284c7; }
+    .stat-icon.amber { background: #fef3c7; color: #d97706; }
+    .stat-details h3 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.1;
+    }
+    .stat-details p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Blood Group Quick Filters */
+    .blood-selector {
+      background: var(--surface);
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--surface-border);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .blood-selector-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .blood-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .blood-chip {
+      background: var(--surface-subtle);
+      border: 1.5px solid var(--surface-border);
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-main);
+    }
+    .blood-chip span.count {
+      font-size: 0.72rem;
+      background: #e2e8f0;
+      padding: 1px 7px;
+      border-radius: 10px;
+      color: #475569;
+    }
+    .blood-chip:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+    .blood-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+      box-shadow: 0 4px 10px rgba(220, 38, 38, 0.3);
+    }
+    .blood-chip.active span.count {
+      background: rgba(255, 255, 255, 0.25);
+      color: white;
+    }
+
+    /* Search & Filter Bar */
+    .search-filter-box {
+      background: var(--surface);
+      padding: 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--surface-border);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr auto;
+      gap: 12px;
+      align-items: center;
+    }
+    @media (max-width: 1024px) {
+      .search-filter-box {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .search-filter-box {
+        grid-template-columns: 1fr;
+      }
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .input-group label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .input-field, select.input-field {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--surface-border);
+      font-size: 0.88rem;
+      background: var(--surface);
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .input-field:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+    }
+
+    /* Results Header */
+    .results-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .results-count {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Donor Grid */
+    .donors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+    .donor-card {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--surface-border);
+      box-shadow: var(--shadow-sm);
+      padding: 20px;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .donor-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+      border-color: #cbd5e1;
+    }
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .donor-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .donor-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-full);
+      background: #e2e8f0;
+      color: #334155;
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .donor-name-area h4 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .donor-name-area p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .blood-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.1rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: white;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 4px 8px rgba(185, 28, 28, 0.25);
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+    }
+    .info-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+    }
+    .info-row svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: #64748b;
+    }
+    .info-row strong {
+      color: var(--text-main);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      width: fit-content;
+    }
+    .status-badge.available {
+      background: var(--success-light);
+      color: var(--success);
+    }
+    .status-badge.cooldown {
+      background: var(--warning-light);
+      color: #b45309;
+    }
+    .status-badge.busy {
+      background: #f1f5f9;
+      color: #64748b;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: var(--radius-full);
+      background: currentColor;
+    }
+
+    .performance-bar {
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+    .progress-track {
+      flex: 1;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 4px;
+      margin: 0 10px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #10b981, #059669);
+      border-radius: 4px;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .btn-call {
+      background: #10b981;
+      color: white;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: background 0.2s;
+    }
+    .btn-call:hover {
+      background: #059669;
+    }
+    .btn-copy {
+      background: var(--surface-subtle);
+      border: 1px solid var(--surface-border);
+      color: var(--text-main);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .btn-copy:hover {
+      background: #e2e8f0;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-window {
+      background: white;
+      border-radius: var(--radius-lg);
+      max-width: 650px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-xl);
+      border: 1px solid var(--surface-border);
+      animation: modalSlide 0.25s ease-out;
+    }
+    @keyframes modalSlide {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .modal-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--surface-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-header h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .modal-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .code-box {
+      background: #0f172a;
+      color: #38bdf8;
+      font-family: 'JetBrains Mono', monospace;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      overflow-x: auto;
+      margin: 8px 0;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: white;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 200;
+    }
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Empty state */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--surface-border);
+    }
+    .empty-state h3 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+    .empty-state p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--surface-border);
+      padding: 24px;
+      margin-top: auto;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- VS Code Helper Topbar -->
+  <div class="vscode-banner">
+    <div>
+      <span class="badge">VS Code Ready</span>
+      <strong>Running this project in VS Code:</strong> Open integrated terminal and run <code>npm.cmd run dev</code> in <code>BloodBank</code> or use <code>.\run.bat</code>
+    </div>
+    <div style="display:flex; gap:10px;">
+      <button onclick="openVscodeModal()">Quick Launch Guide</button>
+      <a href="http://localhost:3000" target="_blank" title="Check if Next.js local server is running">Open Next.js App (:3000)</a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <a href="#" class="brand">
+        <div class="brand-logo">🩸</div>
+        <div class="brand-text">
+          <h1>Blood Link <span>Bangladesh</span></h1>
+          <p>Nationwide Real-time Blood Donor Directory & Matcher</p>
+        </div>
+      </a>
+      <div class="header-actions">
+        <button class="btn btn-outline" onclick="openVscodeModal()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          VS Code Setup
+        </button>
+        <button class="btn btn-primary" onclick="resetFilters()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+          Refresh Donors
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+
+    <!-- Key Metrics Cards -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon red">🩸</div>
+        <div class="stat-details">
+          <h3 id="statTotalDonors">311</h3>
+          <p>Total Registered Donors</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green">✓</div>
+        <div class="stat-details">
+          <h3 id="statAvailableDonors">281</h3>
+          <p>Available Ready to Donate</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon blue">📍</div>
+        <div class="stat-details">
+          <h3 id="statDistricts">64</h3>
+          <p>Districts Across Bangladesh</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon amber">⚡</div>
+        <div class="stat-details">
+          <h3 id="statCoverage">8 / 8</h3>
+          <p>All Divisions Covered</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Blood Group Quick Selector -->
+    <div class="blood-selector">
+      <div class="blood-selector-title">
+        <span>Filter Instantly by Blood Group</span>
+        <small style="text-transform:none; font-weight:normal; color:#64748b;">Click any blood group to filter instantly</small>
+      </div>
+      <div class="blood-chips">
+        <button class="blood-chip active" data-blood="ALL" onclick="selectBloodGroup('ALL')">
+          All Groups <span class="count">311</span>
+        </button>
+        
+          <button class="blood-chip" data-blood="O+" onclick="selectBloodGroup('O+')">
+            O+ <span class="count">86</span>
+          </button>
+        
+          <button class="blood-chip" data-blood="O-" onclick="selectBloodGroup('O-')">
+            O- <span class="count">23</span>
+          </button>
+        
+          <button class="blood-chip" data-blood="A+" onclick="selectBloodGroup('A+')">
+            A+ <span class="count">56</span>
+          </button>
+        
+          <button class="blood-chip" data-blood="A-" onclick="selectBloodGroup('A-')">
+            A- <span class="count">11</span>
+          </button>
+        
+          <button class="blood-chip" data-blood="B+" onclick="selectBloodGroup('B+')">
+            B+ <span class="count">83</span>
+          </button>
+        
+          <button class="blood-chip" data-blood="B-" onclick="selectBloodGroup('B-')">
+            B- <span class="count">11</span>
+          </button>
+        
+          <button class="blood-chip" data-blood="AB+" onclick="selectBloodGroup('AB+')">
+            AB+ <span class="count">30</span>
+          </button>
+        
+          <button class="blood-chip" data-blood="AB-" onclick="selectBloodGroup('AB-')">
+            AB- <span class="count">11</span>
+          </button>
+        
+      </div>
+    </div>
+
+    <!-- Search & Filter Controls -->
+    <div class="search-filter-box">
+      <div class="input-group">
+        <label for="searchInput">Search Donors</label>
+        <input type="text" id="searchInput" class="input-field" placeholder="Search by donor name, phone, district, or area..." oninput="onFilterChange()">
+      </div>
+
+      <div class="input-group">
+        <label for="divisionSelect">Division</label>
+        <select id="divisionSelect" class="input-field" onchange="onDivisionChange()">
+          <option value="ALL">All Divisions</option>
+          <option value="Barishal">Barishal</option><option value="Chattogram">Chattogram</option><option value="Dhaka">Dhaka</option><option value="Khulna">Khulna</option><option value="Mymensingh">Mymensingh</option><option value="Rajshahi">Rajshahi</option><option value="Rangpur">Rangpur</option><option value="Sylhet">Sylhet</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label for="districtSelect">District</label>
+        <select id="districtSelect" class="input-field" onchange="onFilterChange()">
+          <option value="ALL">All Districts</option>
+          <option value="Bagerhat">Bagerhat</option><option value="Bandarban">Bandarban</option><option value="Barguna">Barguna</option><option value="Barishal">Barishal</option><option value="Bhola">Bhola</option><option value="Bogura">Bogura</option><option value="Brahmanbaria">Brahmanbaria</option><option value="Chandpur">Chandpur</option><option value="Chapai Nawabganj">Chapai Nawabganj</option><option value="Chattogram">Chattogram</option><option value="Chuadanga">Chuadanga</option><option value="Cox's Bazar">Cox's Bazar</option><option value="Cumilla">Cumilla</option><option value="Dhaka">Dhaka</option><option value="Dinajpur">Dinajpur</option><option value="Faridpur">Faridpur</option><option value="Feni">Feni</option><option value="Gaibandha">Gaibandha</option><option value="Gazipur">Gazipur</option><option value="Gopalganj">Gopalganj</option><option value="Habiganj">Habiganj</option><option value="Jamalpur">Jamalpur</option><option value="Jashore">Jashore</option><option value="Jhalokati">Jhalokati</option><option value="Jhenaidah">Jhenaidah</option><option value="Joypurhat">Joypurhat</option><option value="Khagrachhari">Khagrachhari</option><option value="Khulna">Khulna</option><option value="Kishoreganj">Kishoreganj</option><option value="Kurigram">Kurigram</option><option value="Kushtia">Kushtia</option><option value="Lakshmipur">Lakshmipur</option><option value="Lalmonirhat">Lalmonirhat</option><option value="Madaripur">Madaripur</option><option value="Magura">Magura</option><option value="Manikganj">Manikganj</option><option value="Meherpur">Meherpur</option><option value="Moulvibazar">Moulvibazar</option><option value="Munshiganj">Munshiganj</option><option value="Mymensingh">Mymensingh</option><option value="Naogaon">Naogaon</option><option value="Narail">Narail</option><option value="Narayanganj">Narayanganj</option><option value="Narsingdi">Narsingdi</option><option value="Natore">Natore</option><option value="Netrokona">Netrokona</option><option value="Nilphamari">Nilphamari</option><option value="Noakhali">Noakhali</option><option value="Pabna">Pabna</option><option value="Panchagarh">Panchagarh</option><option value="Patuakhali">Patuakhali</option><option value="Pirojpur">Pirojpur</option><option value="Rajbari">Rajbari</option><option value="Rajshahi">Rajshahi</option><option value="Rangamati">Rangamati</option><option value="Rangpur">Rangpur</option><option value="Satkhira">Satkhira</option><option value="Shariatpur">Shariatpur</option><option value="Sherpur">Sherpur</option><option value="Sirajganj">Sirajganj</option><option value="Sunamganj">Sunamganj</option><option value="Sylhet">Sylhet</option><option value="Tangail">Tangail</option><option value="Thakurgaon">Thakurgaon</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label for="statusSelect">Availability</label>
+        <select id="statusSelect" class="input-field" onchange="onFilterChange()">
+          <option value="ALL">All Statuses</option>
+          <option value="AVAILABLE">Available to Donate</option>
+          <option value="COOLDOWN">In Cooldown (<90 days)</option>
+          <option value="TEMPORARILY_BUSY">Temporarily Busy</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label>&nbsp;</label>
+        <button class="btn btn-outline" style="height:42px; width:100%; justify-content:center;" onclick="resetFilters()">Reset</button>
+      </div>
+    </div>
+
+    <!-- Results Meta -->
+    <div class="results-meta">
+      <div>
+        Showing <span class="results-count" id="visibleCount">311</span> donors matching criteria
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span>Sort by:</span>
+        <select id="sortBy" class="input-field" style="width:auto; padding:6px 10px;" onchange="onFilterChange()">
+          <option value="response">Best Response Rate</option>
+          <option value="donations">Most Donations</option>
+          <option value="name">Name (A-Z)</option>
+          <option value="district">District</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Donors Grid -->
+    <div class="donors-grid" id="donorsGrid">
+      <!-- Populated dynamically via JS -->
+    </div>
+
+  </main>
+
+  <!-- VS Code Launch Guide Modal -->
+  <div class="modal-backdrop" id="vscodeModal">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h3>How to Run This Project in VS Code</h3>
+        <button class="modal-close" onclick="closeVscodeModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>This project includes both this <strong>standalone HTML directory</strong> and a <strong>full-stack Next.js + Prisma web application</strong>.</p>
+        
+        <h4 style="margin-top:10px; color:#dc2626;">Option 1: Run the HTML Page Directly in VS Code</h4>
+        <p>Open <code>index.html</code> directly:
+          <ul style="margin-left:20px; margin-top:6px; line-height:1.6;">
+            <li>Right click <code>index.html</code> &rarr; <strong>Open with Live Server</strong> (or press <code>Alt+L, Alt+O</code>)</li>
+            <li>Or install the VS Code <strong>Live Preview</strong> extension and right click &rarr; <strong>Show Preview</strong></li>
+            <li>Or simply double-click <code>index.html</code> in File Explorer to open in any web browser!</li>
+          </ul>
+        </p>
+
+        <h4 style="margin-top:14px; color:#dc2626;">Option 2: Run Full-stack Next.js App in VS Code</h4>
+        <p>Because Windows PowerShell often restricts <code>npm.ps1</code>, use <strong><code>npm.cmd</code></strong> or <strong><code>.\run.bat</code></strong>:</p>
+        <div class="code-box"># In VS Code Terminal (Ctrl + `):
+cd BloodBank
+npm.cmd run dev</div>
+        <p>Then open your browser at <a href="http://localhost:3000" target="_blank" style="color:#0284c7; font-weight:700;">http://localhost:3000</a></p>
+
+        <h4 style="margin-top:14px; color:#dc2626;">Option 3: One-Click Windows Batch Script</h4>
+        <p>We created a <code>run.bat</code> at the root directory of this project. Simply double-click <code>run.bat</code> or run in terminal:</p>
+        <div class="code-box">.\run.bat</div>
+
+        <h4 style="margin-top:14px; color:#dc2626;">Test Login Credentials</h4>
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:12px; font-size:0.85rem;">
+          <div><strong>Admin:</strong> 01700000001 / AdminPassword123!</div>
+          <div><strong>Seeker:</strong> 01811111111 / SeekerPassword123!</div>
+          <div><strong>New Donors (100 people):</strong> 01910000001 to 01910000200 / DonorPassword123!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Donor Details Modal -->
+  <div class="modal-backdrop" id="donorModal">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h3 id="modalDonorName">Donor Details</h3>
+        <button class="modal-close" onclick="closeDonorModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="modalDonorBody">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    <span id="toastMsg">Copied phone number to clipboard!</span>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>Blood Donor Finder Bangladesh</strong> &bull; Complete Nationwide Donor Directory with 300+ Verified Donors across all 64 Districts.</p>
+    <p style="margin-top:6px; font-size:0.78rem;">Designed for VS Code development, local browser previews, and production deployment.</p>
+  </footer>
+
+  <!-- Raw Data Embed (Ensures zero-config offline reliability) -->
+  <script>
+    const ALL_DONORS = [{"id":"7ac71f05-1d7b-438f-abd4-54d5d6035302","index":1,"name":"Afroza Ahmed","bloodGroup":"O+","phone":"01911000032","email":"donor.33@bloodbond.bd","division":"Khulna","district":"Khulna","area":"Khulna Sadar, Khulna","address":"House #33, Road #13, Khulna Sadar, Khulna","latitude":22.81691,"longitude":89.55557,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-06-25","nextEligibleDate":"2026-09-23","responseRate":92,"totalDonations":8},{"id":"8642a116-df45-4c86-ad5a-382ca52a9abf","index":2,"name":"Al-Amin Ferdous","bloodGroup":"B+","phone":"01811000037","email":"donor.38@bloodbond.bd","division":"Khulna","district":"Bagerhat","area":"Bagerhat Sadar, Bagerhat","address":"House #38, Road #18, Bagerhat Sadar, Bagerhat","latitude":22.62126,"longitude":89.76321,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-09-13","nextEligibleDate":"2026-12-12","responseRate":97,"totalDonations":1},{"id":"9d09e956-99c6-41da-b8b4-cbd4131f9fe5","index":3,"name":"Alim Barua","bloodGroup":"A-","phone":"01910000025","email":"newdonor.25@bloodlink.bd","division":"Rajshahi","district":"Rajshahi","area":"rajshahi Sadar, rajshahi","address":"House #26, Road #11, rajshahi Sadar","latitude":24.34371,"longitude":88.62726,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":81,"totalDonations":0},{"id":"8e5529a9-6480-4680-a59c-68a9dc2eaf29","index":4,"name":"Alim Haldar","bloodGroup":"A+","phone":"01910000125","email":"newdonor.125@bloodlink.bd","division":"Mymensingh","district":"Mymensingh","area":"mymensingh Sadar, mymensingh","address":"House #6, Road #6, mymensingh Sadar","latitude":24.76733,"longitude":90.43528,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":93,"totalDonations":0},{"id":"ab181104-5b72-466a-9c95-1a8a2b7616ff","index":5,"name":"Aminul Jahan","bloodGroup":"A+","phone":"01811000043","email":"donor.44@bloodbond.bd","division":"Barishal","district":"Patuakhali","area":"Patuakhali Sadar, Patuakhali","address":"House #44, Road #4, Patuakhali Sadar, Patuakhali","latitude":22.37025,"longitude":90.29957,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":83,"totalDonations":0},{"id":"6028a277-b205-419c-a405-e63a3749ed61","index":6,"name":"Amir Howlader","bloodGroup":"A+","phone":"01910000017","email":"newdonor.17@bloodlink.bd","division":"Chattogram","district":"Feni","area":"feni Sadar, feni","address":"House #18, Road #3, feni Sadar","latitude":22.99446,"longitude":91.40562,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-10-14","nextEligibleDate":"2027-01-12","responseRate":95,"totalDonations":7},{"id":"a0d420b6-af69-4ddb-b9ae-4286be741657","index":7,"name":"Amir Modak","bloodGroup":"B+","phone":"01910000117","email":"newdonor.117@bloodlink.bd","division":"Rangpur","district":"Rangpur","area":"rangpur Sadar, rangpur","address":"House #58, Road #13, rangpur Sadar","latitude":25.76829,"longitude":89.29489,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-09-14","nextEligibleDate":"2026-12-13","responseRate":85,"totalDonations":7},{"id":"f1f12e91-0eb7-4154-be01-ccec0cac3592","index":8,"name":"Anisur Afrin","bloodGroup":"A+","phone":"01911000014","email":"donor.15@bloodbond.bd","division":"Chattogram","district":"Cox's Bazar","area":"Cox's Bazar Sadar, Cox's Bazar","address":"House #15, Road #15, Cox's Bazar Sadar, Cox's Bazar","latitude":21.42817,"longitude":91.97096,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"2026-07-13","nextEligibleDate":"2026-10-11","responseRate":94,"totalDonations":2},{"id":"1a351a57-2452-44c5-86d5-2d7f8b374c40","index":9,"name":"Anisur Chowdhury","bloodGroup":"A+","phone":"01611000093","email":"donor.94@bloodbond.bd","division":"Rajshahi","district":"Natore","area":"Natore Sadar, Natore","address":"House #44, Road #14, Natore Sadar, Natore","latitude":24.39236,"longitude":88.96921,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":93,"totalDonations":0},{"id":"003207cc-f777-449d-8627-4edafb63e5c3","index":10,"name":"Ariful Mahmud","bloodGroup":"O-","phone":"01611000099","email":"donor.100@bloodbond.bd","division":"Khulna","district":"Kushtia","area":"Kushtia Sadar, Kushtia","address":"House #50, Road #20, Kushtia Sadar, Kushtia","latitude":23.91556,"longitude":89.09894,"availability":"TEMPORARILY_BUSY","verification":"VERIFIED","lastDonationDate":"2026-06-17","nextEligibleDate":"2026-09-15","responseRate":99,"totalDonations":3},{"id":"61072f2c-9c01-438d-8751-0bae7a8dab6a","index":11,"name":"Ariful Sikder","bloodGroup":"AB+","phone":"01911000020","email":"donor.21@bloodbond.bd","division":"Chattogram","district":"Lakshmipur","area":"Lakshmipur Sadar, Lakshmipur","address":"House #21, Road #1, Lakshmipur Sadar, Lakshmipur","latitude":22.9769,"longitude":90.8382,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-07-07","nextEligibleDate":"2026-10-05","responseRate":80,"totalDonations":8},{"id":"fd8ec409-40e5-41d9-8746-3340181a0997","index":12,"name":"Asaduzzaman Chowdhury","bloodGroup":"O+","phone":"01311000029","email":"donor.30@bloodbond.bd","division":"Rajshahi","district":"Natore","area":"Natore Sadar, Natore","address":"House #30, Road #10, Natore Sadar, Natore","latitude":24.41088,"longitude":89.03218,"availability":"TEMPORARILY_BUSY","verification":"VERIFIED","lastDonationDate":"2026-06-17","nextEligibleDate":"2026-09-15","responseRate":89,"totalDonations":5},{"id":"5825db8e-a100-4c34-b481-319f45514a2c","index":13,"name":"Asha Ghosh","bloodGroup":"B+","phone":"01910000174","email":"newdonor.174@bloodlink.bd","division":"Barishal","district":"Pirojpur","area":"pirojpur Sadar, pirojpur","address":"House #55, Road #10, pirojpur Sadar","latitude":22.60509,"longitude":89.94401,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-02-09","nextEligibleDate":"2026-05-10","responseRate":98,"totalDonations":4},{"id":"60a2b3a9-d1b8-4f57-9710-ca39492ca741","index":14,"name":"Asha Shil","bloodGroup":"AB+","phone":"01910000074","email":"newdonor.74@bloodlink.bd","division":"Dhaka","district":"Madaripur","area":"madaripur Sadar, madaripur","address":"House #15, Road #15, madaripur Sadar","latitude":23.14344,"longitude":90.16413,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-05-20","nextEligibleDate":"2026-08-18","responseRate":86,"totalDonations":4},{"id":"8f14c9bc-8805-4704-8dbb-f6dbf5926dd7","index":15,"name":"Ashiqur Islam","bloodGroup":"O+","phone":"01811000055","email":"donor.56@bloodbond.bd","division":"Rangpur","district":"Kurigram","area":"Kurigram Sadar, Kurigram","address":"House #6, Road #16, Kurigram Sadar, Kurigram","latitude":25.80945,"longitude":89.67077,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":95,"totalDonations":0},{"id":"67df3f8a-e2bf-45c0-8028-aac5e870ac4b","index":16,"name":"Ataur Gazi","bloodGroup":"AB-","phone":"01910000135","email":"newdonor.135@bloodlink.bd","division":"Dhaka","district":"Munshiganj","area":"munshiganj Sadar, munshiganj","address":"House #16, Road #1, munshiganj Sadar","latitude":23.5289,"longitude":90.50371,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":81,"totalDonations":0},{"id":"f93e216a-b230-4a88-bda4-33d059ced8bd","index":17,"name":"Ataur Nath","bloodGroup":"B+","phone":"01910000035","email":"newdonor.35@bloodlink.bd","division":"Khulna","district":"Satkhira","area":"satkhira Sadar, satkhira","address":"House #36, Road #6, satkhira Sadar","latitude":22.73136,"longitude":89.04284,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":91,"totalDonations":0},{"id":"67b4234c-ebba-41d9-9a3f-354220aca137","index":18,"name":"Ayan Gazi","bloodGroup":"O+","phone":"01910000167","email":"newdonor.167@bloodlink.bd","division":"Khulna","district":"Chuadanga","area":"chuadanga Sadar, chuadanga","address":"House #48, Road #3, chuadanga Sadar","latitude":23.65374,"longitude":88.81815,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-10-04","nextEligibleDate":"2027-01-02","responseRate":91,"totalDonations":7},{"id":"df5ca9c1-b14a-476d-96ee-b735576cf13a","index":19,"name":"Ayan Nath","bloodGroup":"B+","phone":"01910000067","email":"newdonor.67@bloodlink.bd","division":"Dhaka","district":"Narayanganj","area":"narayanganj Sadar, narayanganj","address":"House #8, Road #8, narayanganj Sadar","latitude":23.60983,"longitude":90.48527,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-08-25","nextEligibleDate":"2026-11-23","responseRate":79,"totalDonations":7},{"id":"fea2f207-d05d-467e-af77-eb38c8b9cf14","index":20,"name":"Ayasha Ghosh","bloodGroup":"O+","phone":"01910000110","email":"newdonor.110@bloodlink.bd","division":"Barishal","district":"Pirojpur","area":"pirojpur Sadar, pirojpur","address":"House #51, Road #6, pirojpur Sadar","latitude":22.59224,"longitude":89.97709,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-04-14","nextEligibleDate":"2026-07-13","responseRate":78,"totalDonations":1},{"id":"c00b0435-4116-4777-b66e-43cbe3e8aa90","index":21,"name":"Ayasha Shil","bloodGroup":"B+","phone":"01910000010","email":"newdonor.10@bloodlink.bd","division":"Dhaka","district":"Madaripur","area":"madaripur Sadar, madaripur","address":"House #11, Road #11, madaripur Sadar","latitude":23.15549,"longitude":90.18226,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-07-23","nextEligibleDate":"2026-10-21","responseRate":88,"totalDonations":1},{"id":"fdba4d8d-8744-4fd8-a819-2684acf2b4a2","index":22,"name":"Ayesha Banu","bloodGroup":"B+","phone":"01811000085","email":"donor.86@bloodbond.bd","division":"Chattogram","district":"Khagrachhari","area":"Khagrachhari Sadar, Khagrachhari","address":"House #36, Road #6, Khagrachhari Sadar, Khagrachhari","latitude":23.10593,"longitude":92.00874,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":85,"totalDonations":0},{"id":"94bf6251-7f2d-4cf8-9192-f57ae94e3a63","index":23,"name":"Ayesha Parvin","bloodGroup":"O+","phone":"01711000006","email":"donor.7@bloodbond.bd","division":"Dhaka","district":"Munshiganj","area":"Munshiganj Sadar, Munshiganj","address":"House #7, Road #7, Munshiganj Sadar, Munshiganj","latitude":23.50799,"longitude":90.53686,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-07-21","nextEligibleDate":"2026-10-19","responseRate":86,"totalDonations":6},{"id":"1f900e13-2355-424c-8350-f3b353598fc4","index":24,"name":"Azizul Mahmud","bloodGroup":"A+","phone":"01811000067","email":"donor.68@bloodbond.bd","division":"Dhaka","district":"Tangail","area":"Tangail Sadar, Tangail","address":"House #18, Road #8, Tangail Sadar, Tangail","latitude":24.23327,"longitude":89.88246,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-10-13","nextEligibleDate":"2027-01-11","responseRate":87,"totalDonations":7},{"id":"4511d666-5270-4ab1-8cb1-d9f7cc1b7498","index":25,"name":"Babu Barua","bloodGroup":"O+","phone":"01910000057","email":"newdonor.57@bloodlink.bd","division":"Rangpur","district":"Nilphamari","area":"nilphamari Sadar, nilphamari","address":"House #58, Road #13, nilphamari Sadar","latitude":25.93763,"longitude":88.83696,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-09-04","nextEligibleDate":"2026-12-03","responseRate":91,"totalDonations":7},{"id":"65ee6116-c977-49ba-be14-0bba0fe98c82","index":26,"name":"Babu Haldar","bloodGroup":"AB+","phone":"01910000157","email":"newdonor.157@bloodlink.bd","division":"Rajshahi","district":"Naogaon","area":"naogaon Sadar, naogaon","address":"House #38, Road #8, naogaon Sadar","latitude":24.78825,"longitude":88.92363,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-10-14","nextEligibleDate":"2027-01-12","responseRate":81,"totalDonations":7},{"id":"0335c490-78cb-41ed-8e4c-8212bf05b49e","index":27,"name":"Badrul Jahan","bloodGroup":"A-","phone":"01611000075","email":"donor.76@bloodbond.bd","division":"Dhaka","district":"Shariatpur","area":"Shariatpur Sadar, Shariatpur","address":"House #26, Road #16, Shariatpur Sadar, Shariatpur","latitude":23.27573,"longitude":90.43729,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":95,"totalDonations":0},{"id":"b8dc020e-7fc9-4304-a5c4-56059f0e81b7","index":28,"name":"Belal Chakma","bloodGroup":"A+","phone":"01910000015","email":"newdonor.15@bloodlink.bd","division":"Chattogram","district":"Cox's Bazar","area":"coxs bazar Sadar, coxs bazar","address":"House #16, Road #1, coxs-bazar Sadar","latitude":21.45218,"longitude":92.03178,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":93,"totalDonations":0},{"id":"c7425cfc-14e1-4803-9c59-278cc8ae3142","index":29,"name":"Belal Poddar","bloodGroup":"O+","phone":"01910000115","email":"newdonor.115@bloodlink.bd","division":"Sylhet","district":"Habiganj","area":"habiganj Sadar, habiganj","address":"House #56, Road #11, habiganj Sadar","latitude":24.3497,"longitude":91.43432,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":83,"totalDonations":0},{"id":"5912f3b0-dac7-44d8-98e5-728aa508eade","index":30,"name":"Bilkis Miah","bloodGroup":"AB+","phone":"01811000019","email":"donor.20@bloodbond.bd","division":"Chattogram","district":"Noakhali","area":"Noakhali Sadar, Noakhali","address":"House #20, Road #20, Noakhali Sadar, Noakhali","latitude":22.90168,"longitude":91.08849,"availability":"TEMPORARILY_BUSY","verification":"VERIFIED","lastDonationDate":"2026-06-17","nextEligibleDate":"2026-09-15","responseRate":99,"totalDonations":7},{"id":"257a442a-0521-4d3c-a2c3-73d4aabd7f17","index":31,"name":"Bilkis Siddiqua","bloodGroup":"AB+","phone":"01911000098","email":"donor.99@bloodbond.bd","division":"Khulna","district":"Satkhira","area":"Satkhira Sadar, Satkhira","address":"House #49, Road #19, Satkhira Sadar, Satkhira","latitude":22.72522,"longitude":89.04327,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"2026-09-12","nextEligibleDate":"2026-12-11","responseRate":98,"totalDonations":2},{"id":"ca655498-743e-42b4-bdd8-1383b3c4dd90","index":32,"name":"Bina Majumdar","bloodGroup":"B+","phone":"01910000200","email":"newdonor.200@bloodlink.bd","division":"Dhaka","district":"Narsingdi","area":"narsingdi Sadar, narsingdi","address":"House #21, Road #6, narsingdi Sadar","latitude":23.93122,"longitude":90.73273,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"2026-08-02","nextEligibleDate":"2026-10-31","responseRate":80,"totalDonations":1},{"id":"0b35fcb6-31db-471e-bff6-4a5d8798a2a6","index":33,"name":"Bina Tripura","bloodGroup":"A+","phone":"01910000100","email":"newdonor.100@bloodlink.bd","division":"Khulna","district":"Kushtia","area":"kushtia Sadar, kushtia","address":"House #41, Road #11, kushtia Sadar","latitude":23.90179,"longitude":89.14559,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-04-24","nextEligibleDate":"2026-07-23","responseRate":90,"totalDonations":1},{"id":"ca6fbec6-6967-4b82-973a-a110a9a5d687","index":34,"name":"Biplob Das","bloodGroup":"B+","phone":"01910000173","email":"newdonor.173@bloodlink.bd","division":"Barishal","district":"Bhola","area":"bhola Sadar, bhola","address":"House #54, Road #9, bhola Sadar","latitude":22.66803,"longitude":90.6295,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":97,"totalDonations":0},{"id":"55bdb8e4-b52f-4900-af38-18ff76fbb5cd","index":35,"name":"Biplob Karmakar","bloodGroup":"A+","phone":"01910000073","email":"newdonor.73@bloodlink.bd","division":"Dhaka","district":"Gopalganj","area":"gopalganj Sadar, gopalganj","address":"House #14, Road #14, gopalganj Sadar","latitude":23.02335,"longitude":89.80073,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":85,"totalDonations":0},{"id":"33c8b3b5-61c0-4128-9169-38eaafe7c352","index":36,"name":"Bristi Bepari","bloodGroup":"O-","phone":"01910000050","email":"newdonor.50@bloodlink.bd","division":"Sylhet","district":"Moulvibazar","area":"moulvibazar Sadar, moulvibazar","address":"House #51, Road #6, moulvibazar Sadar","latitude":24.4549,"longitude":91.75011,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-06-13","nextEligibleDate":"2026-09-11","responseRate":84,"totalDonations":1},{"id":"dcdc819e-339a-4d0c-8c3d-b6f622cccb20","index":37,"name":"Bristi Chandra","bloodGroup":"A+","phone":"01910000150","email":"newdonor.150@bloodlink.bd","division":"Chattogram","district":"Khagrachhari","area":"khagrachhari Sadar, khagrachhari","address":"House #31, Road #1, khagrachhari Sadar","latitude":23.14729,"longitude":91.96288,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-03-05","nextEligibleDate":"2026-06-03","responseRate":96,"totalDonations":1},{"id":"3019e270-4664-4054-8915-e31756cfd46c","index":38,"name":"Dilruba Khatun","bloodGroup":"O+","phone":"01911000056","email":"donor.57@bloodbond.bd","division":"Rangpur","district":"Nilphamari","area":"Nilphamari Sadar, Nilphamari","address":"House #7, Road #17, Nilphamari Sadar, Nilphamari","latitude":25.92794,"longitude":88.8884,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"2026-06-01","nextEligibleDate":"2026-08-30","responseRate":96,"totalDonations":8},{"id":"29b570d6-4ee7-495a-a7c4-f0b17ca92869","index":39,"name":"Dipa Dey","bloodGroup":"A+","phone":"01910000152","email":"newdonor.152@bloodlink.bd","division":"Chattogram","district":"Bandarban","area":"bandarban Sadar, bandarban","address":"House #33, Road #3, bandarban Sadar","latitude":22.16732,"longitude":92.20205,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"2026-03-03","nextEligibleDate":"2026-06-01","responseRate":98,"totalDonations":2},{"id":"c32d79c2-a017-43ec-b0d7-b784cb6b5746","index":40,"name":"Dipa Sutradhar","bloodGroup":"A-","phone":"01910000052","email":"newdonor.52@bloodlink.bd","division":"Sylhet","district":"Sunamganj","area":"sunamganj Sadar, sunamganj","address":"House #53, Road #8, sunamganj Sadar","latitude":25.09376,"longitude":91.39021,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-06-11","nextEligibleDate":"2026-09-09","responseRate":86,"totalDonations":2},{"id":"51d6f1da-4669-4625-9f0d-40a352dae1c4","index":41,"name":"Dipu Mong","bloodGroup":"B+","phone":"01910000197","email":"newdonor.197@bloodlink.bd","division":"Dhaka","district":"Faridpur","area":"faridpur Sadar, faridpur","address":"House #18, Road #3, faridpur Sadar","latitude":23.57933,"longitude":89.81545,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-09-04","nextEligibleDate":"2026-12-03","responseRate":99,"totalDonations":7},{"id":"b6df98be-32cf-4e43-a079-5efb330b3f8e","index":42,"name":"Dipu Sarker","bloodGroup":"A+","phone":"01910000097","email":"newdonor.97@bloodlink.bd","division":"Khulna","district":"Khulna","area":"khulna Sadar, khulna","address":"House #38, Road #8, khulna Sadar","latitude":22.87343,"longitude":89.51319,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-10-04","nextEligibleDate":"2027-01-02","responseRate":87,"totalDonations":7},{"id":"6123cc9f-3d13-4007-b2fd-0cd94ddcdb5d","index":43,"name":"Doly Datta","bloodGroup":"O+","phone":"01910000192","email":"newdonor.192@bloodlink.bd","division":"Mymensingh","district":"Sherpur","area":"sherpur Sadar, sherpur","address":"House #13, Road #13, sherpur Sadar","latitude":25.01263,"longitude":90.02753,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"2026-01-22","nextEligibleDate":"2026-04-22","responseRate":94,"totalDonations":2},{"id":"49c1d574-39ec-4962-bcff-8a293584bd33","index":44,"name":"Doly Molla","bloodGroup":"B+","phone":"01910000092","email":"newdonor.92@bloodlink.bd","division":"Rajshahi","district":"Sirajganj","area":"sirajganj Sadar, sirajganj","address":"House #33, Road #3, sirajganj Sadar","latitude":24.4608,"longitude":89.7227,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-05-02","nextEligibleDate":"2026-07-31","responseRate":82,"totalDonations":2},{"id":"4fcb1e4d-9fe2-40ab-970e-4b24f7f81de7","index":45,"name":"Fahim Begum","bloodGroup":"O-","phone":"01311000047","email":"donor.48@bloodbond.bd","division":"Barishal","district":"Jhalokati","area":"Jhalokati Sadar, Jhalokati","address":"House #48, Road #8, Jhalokati Sadar, Jhalokati","latitude":22.6734,"longitude":90.19441,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-09-03","nextEligibleDate":"2026-12-02","responseRate":87,"totalDonations":11},{"id":"c7d5cd70-2d9c-4d2e-89bf-6895471ee3d4","index":46,"name":"Falguni Sultana","bloodGroup":"A+","phone":"01911000068","email":"donor.69@bloodbond.bd","division":"Dhaka","district":"Faridpur","area":"Faridpur Sadar, Faridpur","address":"House #19, Road #9, Faridpur Sadar, Faridpur","latitude":23.59626,"longitude":89.80791,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-10-12","nextEligibleDate":"2027-01-10","responseRate":88,"totalDonations":8},{"id":"21e92d4b-9486-4ca5-8d91-608ed946d7e0","index":47,"name":"Farhana Akter (Universal Donor)","bloodGroup":"O-","phone":"01711111114","email":"farhana.wari@bloodbond.bd","division":"Dhaka","district":"Dhaka","area":"Rankin Street, Wari","address":"Baldha Garden Lane, Wari, Dhaka","latitude":23.7198,"longitude":90.4189,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-06-17","nextEligibleDate":"2026-09-15","responseRate":99,"totalDonations":9},{"id":"c5341d40-0b28-4547-8cf7-eb5352e00c56","index":48,"name":"Farhana Mahmud","bloodGroup":"O+","phone":"01611000003","email":"donor.4@bloodbond.bd","division":"Dhaka","district":"Tangail","area":"Tangail Sadar, Tangail","address":"House #4, Road #4, Tangail Sadar, Tangail","latitude":24.22932,"longitude":89.9436,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":83,"totalDonations":0},{"id":"ebd34ca8-2f6d-4f94-b954-d23aa0bacd2f","index":49,"name":"Farhana Shafiul","bloodGroup":"O+","phone":"01511000082","email":"donor.83@bloodbond.bd","division":"Chattogram","district":"Chandpur","area":"Chandpur Sadar, Chandpur","address":"House #33, Road #3, Chandpur Sadar, Chandpur","latitude":23.24321,"longitude":90.70145,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-05-06","nextEligibleDate":"2026-08-04","responseRate":82,"totalDonations":10},{"id":"17f1f530-98f5-4359-a198-2cf112945ec2","index":50,"name":"Fariha Khanam","bloodGroup":"B+","phone":"01711000060","email":"donor.61@bloodbond.bd","division":"Mymensingh","district":"Mymensingh","area":"Mymensingh Sadar, Mymensingh","address":"House #11, Road #1, Mymensingh Sadar, Mymensingh","latitude":24.71735,"longitude":90.4292,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-05-28","nextEligibleDate":"2026-08-26","responseRate":80,"totalDonations":1},{"id":"cb728d95-92cf-4bfc-872f-e4e303119b13","index":51,"name":"Faruk Bhattacharya","bloodGroup":"B-","phone":"01910000107","email":"newdonor.107@bloodlink.bd","division":"Barishal","district":"Barishal","area":"barishal Sadar, barishal","address":"House #48, Road #3, barishal Sadar","latitude":22.67356,"longitude":90.36746,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-09-24","nextEligibleDate":"2026-12-23","responseRate":97,"totalDonations":7},{"id":"33207da1-a0d8-43ab-89a2-975c2439342b","index":52,"name":"Faruk Gazi","bloodGroup":"O+","phone":"01910000007","email":"newdonor.7@bloodlink.bd","division":"Dhaka","district":"Munshiganj","area":"munshiganj Sadar, munshiganj","address":"House #8, Road #8, munshiganj Sadar","latitude":23.56953,"longitude":90.55366,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-10-24","nextEligibleDate":"2027-01-22","responseRate":85,"totalDonations":7},{"id":"0820f2a5-cd09-4a03-9e3f-5a56a660fc48","index":53,"name":"Faruq Banik","bloodGroup":"O-","phone":"01910000159","email":"newdonor.159@bloodlink.bd","division":"Rajshahi","district":"Chapai Nawabganj","area":"chapai nawabganj Sadar, chapai nawabganj","address":"House #40, Road #10, chapai-nawabganj Sadar","latitude":24.60356,"longitude":88.2512,"availability":"TEMPORARILY_BUSY","verification":"VERIFIED","lastDonationDate":"2026-06-23","nextEligibleDate":"2026-09-21","responseRate":83,"totalDonations":9},{"id":"ee479ba9-02c6-4fe5-a046-891624445f47","index":54,"name":"Faruq Murmu","bloodGroup":"O+","phone":"01910000059","email":"newdonor.59@bloodlink.bd","division":"Rangpur","district":"Panchagarh","area":"panchagarh Sadar, panchagarh","address":"House #60, Road #15, panchagarh Sadar","latitude":26.33357,"longitude":88.53473,"availability":"TEMPORARILY_BUSY","verification":"VERIFIED","lastDonationDate":"2026-06-23","nextEligibleDate":"2026-09-21","responseRate":93,"totalDonations":9},{"id":"d651e82e-87b9-4286-9134-ff05514de190","index":55,"name":"Farzana Hasan","bloodGroup":"B+","phone":"01811000013","email":"donor.14@bloodbond.bd","division":"Chattogram","district":"Chattogram","area":"Panchlaish, Chattogram","address":"House #14, Road #14, Panchlaish, Chattogram","latitude":22.34999,"longitude":91.74852,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":93,"totalDonations":0},{"id":"301234c8-3427-4e9e-920d-6ae39e39f1aa","index":56,"name":"Farzana Khanam","bloodGroup":"A+","phone":"01911000092","email":"donor.93@bloodbond.bd","division":"Rajshahi","district":"Naogaon","area":"Naogaon Sadar, Naogaon","address":"House #43, Road #13, Naogaon Sadar, Naogaon","latitude":24.76144,"longitude":88.90523,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-04-26","nextEligibleDate":"2026-07-25","responseRate":92,"totalDonations":8},{"id":"7b7d739f-b58c-40df-bf0f-7e36a4393799","index":57,"name":"Fatima Chandra","bloodGroup":"AB+","phone":"01910000022","email":"newdonor.22@bloodlink.bd","division":"Chattogram","district":"Khagrachhari","area":"khagrachhari Sadar, khagrachhari","address":"House #23, Road #8, khagrachhari Sadar","latitude":23.10154,"longitude":92.00032,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-07-11","nextEligibleDate":"2026-10-09","responseRate":78,"totalDonations":2},{"id":"b9616b00-cbf7-4668-9253-9694e7511076","index":58,"name":"Fatima Marma","bloodGroup":"B+","phone":"01910000122","email":"newdonor.122@bloodlink.bd","division":"Rangpur","district":"Lalmonirhat","area":"lalmonirhat Sadar, lalmonirhat","address":"House #3, Road #3, lalmonirhat Sadar","latitude":26.00968,"longitude":89.28861,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-04-02","nextEligibleDate":"2026-07-01","responseRate":90,"totalDonations":2},{"id":"c29dd978-af89-4df9-a0f3-e16107ad685c","index":59,"name":"Fuli Marma","bloodGroup":"B+","phone":"01910000090","email":"newdonor.90@bloodlink.bd","division":"Rajshahi","district":"Bogura","area":"bogura Sadar, bogura","address":"House #31, Road #1, bogura Sadar","latitude":24.83743,"longitude":89.35922,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-05-04","nextEligibleDate":"2026-08-02","responseRate":80,"totalDonations":1},{"id":"8048e455-39d4-415e-86e7-e12a15ad6fbe","index":60,"name":"Fuli Saha","bloodGroup":"O+","phone":"01910000190","email":"newdonor.190@bloodlink.bd","division":"Mymensingh","district":"Jamalpur","area":"jamalpur Sadar, jamalpur","address":"House #11, Road #11, jamalpur Sadar","latitude":24.94704,"longitude":89.91199,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-01-24","nextEligibleDate":"2026-04-24","responseRate":92,"totalDonations":1},{"id":"303609e5-fdec-4f65-85de-51e1676c708c","index":61,"name":"Golam Kamal","bloodGroup":"AB-","phone":"01811000103","email":"donor.104@bloodbond.bd","division":"Khulna","district":"Meherpur","area":"Meherpur Sadar, Meherpur","address":"House #4, Road #4, Meherpur Sadar, Meherpur","latitude":23.79615,"longitude":88.64098,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":83,"totalDonations":0},{"id":"08550a64-6547-4132-b85d-aa952e231ae8","index":62,"name":"Golam Khatun","bloodGroup":"B-","phone":"01711000024","email":"donor.25@bloodbond.bd","division":"Rajshahi","district":"Rajshahi","area":"Boalia (Rajshahi), Rajshahi","address":"House #25, Road #5, Boalia (Rajshahi), Rajshahi","latitude":24.3899,"longitude":88.65015,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-07-03","nextEligibleDate":"2026-10-01","responseRate":84,"totalDonations":1},{"id":"1632d079-d795-432c-88a2-0746ce9b733a","index":63,"name":"Habibur Miah","bloodGroup":"AB-","phone":"01611000051","email":"donor.52@bloodbond.bd","division":"Sylhet","district":"Sunamganj","area":"Sunamganj Sadar, Sunamganj","address":"House #2, Road #12, Sunamganj Sadar, Sunamganj","latitude":25.09565,"longitude":91.42017,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":91,"totalDonations":0},{"id":"8ca42d29-2e53-4022-be0b-35e4e2197282","index":64,"name":"Hasan Chowdhury","bloodGroup":"B+","phone":"01811000061","email":"donor.62@bloodbond.bd","division":"Mymensingh","district":"Jamalpur","area":"Jamalpur Sadar, Jamalpur","address":"House #12, Road #2, Jamalpur Sadar, Jamalpur","latitude":24.90437,"longitude":89.93871,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":81,"totalDonations":0},{"id":"88685ee1-5b55-46c4-9d10-b7c7647116e5","index":65,"name":"Hasna Bepari","bloodGroup":"A+","phone":"01910000018","email":"newdonor.18@bloodlink.bd","division":"Chattogram","district":"Brahmanbaria","area":"brahmanbaria Sadar, brahmanbaria","address":"House #19, Road #4, brahmanbaria Sadar","latitude":23.94217,"longitude":91.09887,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-10-13","nextEligibleDate":"2027-01-11","responseRate":96,"totalDonations":8},{"id":"50be2cab-9f65-4b3e-8f4c-61284d360b7e","index":66,"name":"Hasna Chandra","bloodGroup":"B+","phone":"01910000118","email":"newdonor.118@bloodlink.bd","division":"Rangpur","district":"Dinajpur","area":"dinajpur Sadar, dinajpur","address":"House #59, Road #14, dinajpur Sadar","latitude":25.63621,"longitude":88.63459,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-09-13","nextEligibleDate":"2026-12-12","responseRate":86,"totalDonations":8},{"id":"583514c7-4f13-4b2b-af7d-e612a21b966e","index":67,"name":"Himel Gazi","bloodGroup":"B+","phone":"01910000199","email":"newdonor.199@bloodlink.bd","division":"Dhaka","district":"Munshiganj","area":"munshiganj Sadar, munshiganj","address":"House #20, Road #5, munshiganj Sadar","latitude":23.57014,"longitude":90.52646,"availability":"TEMPORARILY_BUSY","verification":"VERIFIED","lastDonationDate":"2026-06-23","nextEligibleDate":"2026-09-21","responseRate":79,"totalDonations":9},{"id":"73f3385b-ecde-4ab8-bf36-6727fa387a69","index":68,"name":"Himel Nath","bloodGroup":"A+","phone":"01910000099","email":"newdonor.99@bloodlink.bd","division":"Khulna","district":"Satkhira","area":"satkhira Sadar, satkhira","address":"House #40, Road #10, satkhira Sadar","latitude":22.69053,"longitude":89.07896,"availability":"TEMPORARILY_BUSY","verification":"VERIFIED","lastDonationDate":"2026-06-23","nextEligibleDate":"2026-09-21","responseRate":89,"totalDonations":9},{"id":"1553b9f3-3659-49c6-869b-497b417041ff","index":69,"name":"Hridoy Das","bloodGroup":"O-","phone":"01910000077","email":"newdonor.77@bloodlink.bd","division":"Dhaka","district":"Kishoreganj","area":"kishoreganj Sadar, kishoreganj","address":"House #18, Road #3, kishoreganj Sadar","latitude":24.46565,"longitude":90.80347,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-10-24","nextEligibleDate":"2027-01-22","responseRate":89,"totalDonations":7},{"id":"7b1b6b7b-8042-44a8-be1e-e6e35f671549","index":70,"name":"Hridoy Howlader","bloodGroup":"A+","phone":"01910000177","email":"newdonor.177@bloodlink.bd","division":"Sylhet","district":"Sylhet","area":"sylhet Sadar, sylhet","address":"House #58, Road #13, sylhet Sadar","latitude":24.87448,"longitude":91.88944,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-09-24","nextEligibleDate":"2026-12-23","responseRate":79,"totalDonations":7},{"id":"748bde46-4f46-4744-93b9-70b19324801a","index":71,"name":"Imran Yeasmin","bloodGroup":"A-","phone":"01811000049","email":"donor.50@bloodbond.bd","division":"Sylhet","district":"Moulvibazar","area":"Moulvibazar Sadar, Moulvibazar","address":"House #50, Road #10, Moulvibazar Sadar, Moulvibazar","latitude":24.51774,"longitude":91.78906,"availability":"TEMPORARILY_BUSY","verification":"PENDING","lastDonationDate":"2026-06-17","nextEligibleDate":"2026-09-15","responseRate":89,"totalDonations":1},{"id":"30c779ee-4efb-418c-8beb-184e04b81dd9","index":72,"name":"Iqbal Karmakar","bloodGroup":"O-","phone":"01910000105","email":"newdonor.105@bloodlink.bd","division":"Khulna","district":"Narail","area":"narail Sadar, narail","address":"House #46, Road #1, narail Sadar","latitude":23.20023,"longitude":89.48771,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":95,"totalDonations":0},{"id":"c3a1f10d-2a90-4ff4-8e01-690c3b5c2169","index":73,"name":"Iqbal Mong","bloodGroup":"O+","phone":"01910000005","email":"newdonor.5@bloodlink.bd","division":"Dhaka","district":"Faridpur","area":"faridpur Sadar, faridpur","address":"House #6, Road #6, faridpur Sadar","latitude":23.57944,"longitude":89.82593,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":83,"totalDonations":0},{"id":"97f26902-fd38-4d66-93ff-32b40348029a","index":74,"name":"Jakir Das","bloodGroup":"O+","phone":"01910000109","email":"newdonor.109@bloodlink.bd","division":"Barishal","district":"Bhola","area":"bhola Sadar, bhola","address":"House #50, Road #5, bhola Sadar","latitude":22.71293,"longitude":90.67159,"availability":"TEMPORARILY_BUSY","verification":"VERIFIED","lastDonationDate":"2026-06-23","nextEligibleDate":"2026-09-21","responseRate":99,"totalDonations":9},{"id":"174c2ecd-3c4e-48b2-9533-89a1af12c28e","index":75,"name":"Jakir Karmakar","bloodGroup":"B+","phone":"01910000009","email":"newdonor.9@bloodlink.bd","division":"Dhaka","district":"Gopalganj","area":"gopalganj Sadar, gopalganj","address":"House #10, Road #10, gopalganj Sadar","latitude":22.9782,"longitude":89.84108,"availability":"TEMPORARILY_BUSY","verification":"VERIFIED","lastDonationDate":"2026-06-23","nextEligibleDate":"2026-09-21","responseRate":87,"totalDonations":9},{"id":"d337dc30-068f-4cab-aec6-640d39df966c","index":76,"name":"Jannatul Banu","bloodGroup":"O-","phone":"01611000021","email":"donor.22@bloodbond.bd","division":"Chattogram","district":"Khagrachhari","area":"Khagrachhari Sadar, Khagrachhari","address":"House #22, Road #2, Khagrachhari Sadar, Khagrachhari","latitude":23.15427,"longitude":91.98978,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":81,"totalDonations":0},{"id":"f7aee862-25a0-4fd7-8f42-92f81162806e","index":77,"name":"Jannatul Sultana","bloodGroup":"O-","phone":"01511000100","email":"donor.101@bloodbond.bd","division":"Khulna","district":"Jhenaidah","area":"Jhenaidah Sadar, Jhenaidah","address":"House #1, Road #1, Jhenaidah Sadar, Jhenaidah","latitude":23.56587,"longitude":89.13935,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-04-18","nextEligibleDate":"2026-07-17","responseRate":80,"totalDonations":4},{"id":"326fe59d-ac1a-491b-a377-e7dd798885d5","index":78,"name":"Jesmin Siddiqua","bloodGroup":"A+","phone":"01711000066","email":"donor.67@bloodbond.bd","division":"Dhaka","district":"Narayanganj","area":"Narayanganj Sadar, Narayanganj","address":"House #17, Road #7, Narayanganj Sadar, Narayanganj","latitude":23.5995,"longitude":90.46833,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-05-22","nextEligibleDate":"2026-08-20","responseRate":86,"totalDonations":6},{"id":"b29e7273-ad15-4547-b1ba-b9933e7035bb","index":79,"name":"Jitu Haldar","bloodGroup":"B+","phone":"01910000093","email":"newdonor.93@bloodlink.bd","division":"Rajshahi","district":"Naogaon","area":"naogaon Sadar, naogaon","address":"House #34, Road #4, naogaon Sadar","latitude":24.82082,"longitude":88.9595,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":83,"totalDonations":0},{"id":"40975954-30dd-4567-a690-1ef616a19d75","index":80,"name":"Jitu Sarker","bloodGroup":"O+","phone":"01910000193","email":"newdonor.193@bloodlink.bd","division":"Dhaka","district":"Dhaka","area":"dhaka Sadar, dhaka","address":"House #14, Road #14, dhaka Sadar","latitude":23.7832,"longitude":90.4392,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":95,"totalDonations":0},{"id":"4e54560e-9809-414d-93f3-f76af2e06577","index":81,"name":"Jony Bhattacharya","bloodGroup":"AB+","phone":"01910000075","email":"newdonor.75@bloodlink.bd","division":"Dhaka","district":"Rajbari","area":"rajbari Sadar, rajbari","address":"House #16, Road #1, rajbari Sadar","latitude":23.73786,"longitude":89.63519,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":87,"totalDonations":0},{"id":"52c36676-9c3b-466c-9e75-7b68114419b9","index":82,"name":"Jony Chakma","bloodGroup":"B+","phone":"01910000175","email":"newdonor.175@bloodlink.bd","division":"Barishal","district":"Barguna","area":"barguna Sadar, barguna","address":"House #56, Road #11, barguna Sadar","latitude":22.17618,"longitude":90.1057,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":99,"totalDonations":0},{"id":"33b850da-3eb6-461c-9d85-e97eedab1b34","index":83,"name":"Josna Oraon","bloodGroup":"B-","phone":"01910000134","email":"newdonor.134@bloodlink.bd","division":"Dhaka","district":"Manikganj","area":"manikganj Sadar, manikganj","address":"House #15, Road #15, manikganj Sadar","latitude":23.88861,"longitude":89.9922,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-03-21","nextEligibleDate":"2026-06-19","responseRate":80,"totalDonations":4},{"id":"47006f2d-fb55-41e0-b89f-ba1fb1441515","index":84,"name":"Josna Roy","bloodGroup":"O+","phone":"01910000034","email":"newdonor.34@bloodlink.bd","division":"Khulna","district":"Jashore","area":"jashore Sadar, jashore","address":"House #35, Road #5, jashore Sadar","latitude":23.14194,"longitude":89.18592,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-06-29","nextEligibleDate":"2026-09-27","responseRate":90,"totalDonations":4},{"id":"3c6a9dc0-d4ef-4852-a21c-885e23bfb331","index":85,"name":"Kabir Banik","bloodGroup":"B+","phone":"01910000095","email":"newdonor.95@bloodlink.bd","division":"Rajshahi","district":"Chapai Nawabganj","area":"chapai nawabganj Sadar, chapai nawabganj","address":"House #36, Road #6, chapai-nawabganj Sadar","latitude":24.56892,"longitude":88.27196,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":85,"totalDonations":0},{"id":"b0f5d236-adbe-4aa9-8be7-895db39ffb44","index":86,"name":"Kabir Nath","bloodGroup":"O+","phone":"01910000195","email":"newdonor.195@bloodlink.bd","division":"Dhaka","district":"Narayanganj","area":"narayanganj Sadar, narayanganj","address":"House #16, Road #1, narayanganj Sadar","latitude":23.65129,"longitude":90.50699,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":97,"totalDonations":0},{"id":"b3fd901a-de29-4364-89ca-cab749a792ad","index":87,"name":"Kamal Hossain (Resting in Cooldown)","bloodGroup":"O+","phone":"01711111113","email":"kamal.wari@bloodbond.bd","division":"Dhaka","district":"Dhaka","area":"Narinda, Wari","address":"Narinda Road, Wari, Dhaka","latitude":23.712,"longitude":90.419,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-10-10","nextEligibleDate":"2027-01-08","responseRate":92,"totalDonations":3},{"id":"00594631-f207-450e-80e1-5117dfc594e7","index":88,"name":"Kamal Yeasmin","bloodGroup":"O+","phone":"01611000081","email":"donor.82@bloodbond.bd","division":"Chattogram","district":"Brahmanbaria","area":"Brahmanbaria Sadar, Brahmanbaria","address":"House #32, Road #2, Brahmanbaria Sadar, Brahmanbaria","latitude":23.97429,"longitude":91.14668,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":81,"totalDonations":0},{"id":"7571534b-ee12-4a01-99df-6070e8ff8ae9","index":89,"name":"Kamrul Bhattacharya","bloodGroup":"B+","phone":"01910000011","email":"newdonor.11@bloodlink.bd","division":"Dhaka","district":"Rajbari","area":"rajbari Sadar, rajbari","address":"House #12, Road #12, rajbari Sadar","latitude":23.78376,"longitude":89.61979,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":89,"totalDonations":0},{"id":"4bef1fec-6453-485f-aaab-279cf33d10a3","index":90,"name":"Kamrul Chakma","bloodGroup":"O+","phone":"01910000111","email":"newdonor.111@bloodlink.bd","division":"Barishal","district":"Barguna","area":"barguna Sadar, barguna","address":"House #52, Road #7, barguna Sadar","latitude":22.13048,"longitude":90.10911,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":79,"totalDonations":0},{"id":"830679fe-b645-436e-b1c9-f8f9cf33a2ef","index":91,"name":"Kawsar Haldar","bloodGroup":"O+","phone":"01910000029","email":"newdonor.29@bloodlink.bd","division":"Rajshahi","district":"Naogaon","area":"naogaon Sadar, naogaon","address":"House #30, Road #15, naogaon Sadar","latitude":24.77633,"longitude":88.93165,"availability":"TEMPORARILY_BUSY","verification":"VERIFIED","lastDonationDate":"2026-06-23","nextEligibleDate":"2026-09-21","responseRate":85,"totalDonations":9},{"id":"19be8954-ab40-4d91-b626-2153a3ab12c2","index":92,"name":"Kawsar Sarker","bloodGroup":"AB+","phone":"01910000129","email":"newdonor.129@bloodlink.bd","division":"Dhaka","district":"Dhaka","area":"dhaka Sadar, dhaka","address":"House #10, Road #10, dhaka Sadar","latitude":23.82796,"longitude":90.40014,"availability":"TEMPORARILY_BUSY","verification":"VERIFIED","lastDonationDate":"2026-06-23","nextEligibleDate":"2026-09-21","responseRate":97,"totalDonations":9},{"id":"a52a4537-d448-4249-a2e4-46a1be73503b","index":93,"name":"Kazi Bhuiyan","bloodGroup":"A+","phone":"01311000041","email":"donor.42@bloodbond.bd","division":"Khulna","district":"Magura","area":"Magura Sadar, Magura","address":"House #42, Road #2, Magura Sadar, Magura","latitude":23.48229,"longitude":89.38496,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":81,"totalDonations":0},{"id":"68f44ac9-8762-4d8f-8122-a98e554e6082","index":94,"name":"Khadija Sikder","bloodGroup":"O+","phone":"01511000052","email":"donor.53@bloodbond.bd","division":"Rangpur","district":"Rangpur","area":"Rangpur Sadar, Rangpur","address":"House #3, Road #13, Rangpur Sadar, Rangpur","latitude":25.76889,"longitude":89.30527,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-06-05","nextEligibleDate":"2026-09-03","responseRate":92,"totalDonations":4},{"id":"0e7ad140-db93-4dbf-80a5-95bc3449ffc4","index":95,"name":"Koli Marma","bloodGroup":"O+","phone":"01910000058","email":"newdonor.58@bloodlink.bd","division":"Rangpur","district":"Lalmonirhat","area":"lalmonirhat Sadar, lalmonirhat","address":"House #59, Road #14, lalmonirhat Sadar","latitude":25.96511,"longitude":89.2567,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-09-03","nextEligibleDate":"2026-12-02","responseRate":92,"totalDonations":8},{"id":"13006c24-4a9a-431d-a21e-dff2ccfa55fa","index":96,"name":"Koli Saha","bloodGroup":"O-","phone":"01910000158","email":"newdonor.158@bloodlink.bd","division":"Rajshahi","district":"Natore","area":"natore Sadar, natore","address":"House #39, Road #9, natore Sadar","latitude":24.4479,"longitude":88.97524,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-10-13","nextEligibleDate":"2027-01-11","responseRate":82,"totalDonations":8},{"id":"01231943-b588-4afc-8df9-23b8c8224bd7","index":97,"name":"Kona Chandra","bloodGroup":"AB-","phone":"01910000054","email":"newdonor.54@bloodlink.bd","division":"Rangpur","district":"Dinajpur","area":"dinajpur Sadar, dinajpur","address":"House #55, Road #10, dinajpur Sadar","latitude":25.59389,"longitude":88.6633,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-06-09","nextEligibleDate":"2026-09-07","responseRate":88,"totalDonations":4},{"id":"5afbed4b-a2c1-4f50-8dcc-a43fa3cc467c","index":98,"name":"Kona Marma","bloodGroup":"A+","phone":"01910000154","email":"newdonor.154@bloodlink.bd","division":"Rajshahi","district":"Bogura","area":"bogura Sadar, bogura","address":"House #35, Road #5, bogura Sadar","latitude":24.87436,"longitude":89.40127,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-03-01","nextEligibleDate":"2026-05-30","responseRate":78,"totalDonations":4},{"id":"bc918ea2-9f1d-4583-9944-e77e3bddb517","index":99,"name":"Kumu Majumdar","bloodGroup":"O+","phone":"01910000168","email":"newdonor.168@bloodlink.bd","division":"Khulna","district":"Meherpur","area":"meherpur Sadar, meherpur","address":"House #49, Road #4, meherpur Sadar","latitude":23.73813,"longitude":88.62642,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"2026-10-03","nextEligibleDate":"2027-01-01","responseRate":92,"totalDonations":8},{"id":"626ab27c-b91d-4a99-a11e-9235a991bf3e","index":100,"name":"Kumu Tripura","bloodGroup":"B+","phone":"01910000068","email":"newdonor.68@bloodlink.bd","division":"Dhaka","district":"Tangail","area":"tangail Sadar, tangail","address":"House #9, Road #9, tangail Sadar","latitude":24.27512,"longitude":89.92385,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-08-24","nextEligibleDate":"2026-11-22","responseRate":80,"totalDonations":8},{"id":"4f68ea18-cd34-4778-aa55-01a20bff084f","index":101,"name":"Laila Shafiul","bloodGroup":"B-","phone":"01911000050","email":"donor.51@bloodbond.bd","division":"Sylhet","district":"Habiganj","area":"Habiganj Sadar, Habiganj","address":"House #1, Road #11, Habiganj Sadar, Habiganj","latitude":24.40809,"longitude":91.43442,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-06-07","nextEligibleDate":"2026-09-05","responseRate":90,"totalDonations":2},{"id":"d2404a62-74ce-431f-9def-0f96ef86d75e","index":102,"name":"Lina Chandra","bloodGroup":"O+","phone":"01910000086","email":"newdonor.86@bloodlink.bd","division":"Chattogram","district":"Khagrachhari","area":"khagrachhari Sadar, khagrachhari","address":"House #27, Road #12, khagrachhari Sadar","latitude":23.107,"longitude":92.00533,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-05-08","nextEligibleDate":"2026-08-06","responseRate":98,"totalDonations":6},{"id":"eefebee0-9044-490d-a206-6984091e9195","index":103,"name":"Lina Marma","bloodGroup":"O-","phone":"01910000186","email":"newdonor.186@bloodlink.bd","division":"Rangpur","district":"Lalmonirhat","area":"lalmonirhat Sadar, lalmonirhat","address":"House #7, Road #7, lalmonirhat Sadar","latitude":26.00504,"longitude":89.31152,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-01-28","nextEligibleDate":"2026-04-28","responseRate":88,"totalDonations":6},{"id":"ac1c8d29-b170-4334-a471-7e81d1106e61","index":104,"name":"Lipon Barua","bloodGroup":"B+","phone":"01910000089","email":"newdonor.89@bloodlink.bd","division":"Rajshahi","district":"Rajshahi","area":"rajshahi Sadar, rajshahi","address":"House #30, Road #15, rajshahi Sadar","latitude":24.38979,"longitude":88.59612,"availability":"TEMPORARILY_BUSY","verification":"VERIFIED","lastDonationDate":"2026-06-23","nextEligibleDate":"2026-09-21","responseRate":79,"totalDonations":9},{"id":"f6d34fa0-bad5-4d77-95bf-91b08c07d449","index":105,"name":"Lipon Haldar","bloodGroup":"AB-","phone":"01910000189","email":"newdonor.189@bloodlink.bd","division":"Mymensingh","district":"Mymensingh","area":"mymensingh Sadar, mymensingh","address":"House #10, Road #10, mymensingh Sadar","latitude":24.72108,"longitude":90.39466,"availability":"TEMPORARILY_BUSY","verification":"VERIFIED","lastDonationDate":"2026-06-23","nextEligibleDate":"2026-09-21","responseRate":91,"totalDonations":9},{"id":"c89fbe7d-ea18-4778-b760-ae3eddfba169","index":106,"name":"Liton Karmakar","bloodGroup":"O+","phone":"01910000137","email":"newdonor.137@bloodlink.bd","division":"Dhaka","district":"Gopalganj","area":"gopalganj Sadar, gopalganj","address":"House #18, Road #3, gopalganj Sadar","latitude":23.01683,"longitude":89.81989,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-08-25","nextEligibleDate":"2026-11-23","responseRate":83,"totalDonations":7},{"id":"12868e8e-d57a-45e0-b26e-a59061f28018","index":107,"name":"Liton Mong","bloodGroup":"B+","phone":"01910000037","email":"newdonor.37@bloodlink.bd","division":"Khulna","district":"Jhenaidah","area":"jhenaidah Sadar, jhenaidah","address":"House #38, Road #8, jhenaidah Sadar","latitude":23.53351,"longitude":89.15973,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-09-24","nextEligibleDate":"2026-12-23","responseRate":93,"totalDonations":7},{"id":"5c3fb373-8d8a-4b92-a457-c0f629bad91f","index":108,"name":"Lopa Datta","bloodGroup":"A-","phone":"01910000160","email":"newdonor.160@bloodlink.bd","division":"Rajshahi","district":"Joypurhat","area":"joypurhat Sadar, joypurhat","address":"House #41, Road #11, joypurhat Sadar","latitude":25.07464,"longitude":89.01658,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"2026-02-23","nextEligibleDate":"2026-05-24","responseRate":84,"totalDonations":1},{"id":"445f005e-3be7-45df-adf1-e8b18a045052","index":109,"name":"Lopa Molla","bloodGroup":"O+","phone":"01910000060","email":"newdonor.60@bloodlink.bd","division":"Rangpur","district":"Thakurgaon","area":"thakurgaon Sadar, thakurgaon","address":"House #1, Road #1, thakurgaon Sadar","latitude":26.06042,"longitude":88.46291,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-06-03","nextEligibleDate":"2026-09-01","responseRate":94,"totalDonations":1},{"id":"92f17d18-081e-44a6-8246-7fd12de4cabb","index":110,"name":"Mahbub Mong","bloodGroup":"A-","phone":"01910000133","email":"newdonor.133@bloodlink.bd","division":"Dhaka","district":"Faridpur","area":"faridpur Sadar, faridpur","address":"House #14, Road #14, faridpur Sadar","latitude":23.62191,"longitude":89.85249,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":79,"totalDonations":0},{"id":"0682000e-bfd4-4e64-b704-a9f1082fe632","index":111,"name":"Mahbub Sarker","bloodGroup":"O+","phone":"01910000033","email":"newdonor.33@bloodlink.bd","division":"Khulna","district":"Khulna","area":"khulna Sadar, khulna","address":"House #34, Road #4, khulna Sadar","latitude":22.83121,"longitude":89.53744,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":89,"totalDonations":0},{"id":"df3c490f-c7dc-437a-92ad-19d1c28ebe50","index":112,"name":"Mahfuzur Karim","bloodGroup":"B+","phone":"01811000091","email":"donor.92@bloodbond.bd","division":"Rajshahi","district":"Sirajganj","area":"Sirajganj Sadar, Sirajganj","address":"House #42, Road #12, Sirajganj Sadar, Sirajganj","latitude":24.41896,"longitude":89.68006,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":91,"totalDonations":0},{"id":"6de68430-e3c6-4c45-8b72-287f5a45978a","index":113,"name":"Mahfuzur Rahman","bloodGroup":"B+","phone":"01711000012","email":"donor.13@bloodbond.bd","division":"Dhaka","district":"Kishoreganj","area":"Kishoreganj Sadar, Kishoreganj","address":"House #13, Road #13, Kishoreganj Sadar, Kishoreganj","latitude":24.43046,"longitude":90.74391,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-07-15","nextEligibleDate":"2026-10-13","responseRate":92,"totalDonations":1},{"id":"1fc48f94-321e-41cc-99d3-b5bb6ce97146","index":114,"name":"Mahmuda Uddin","bloodGroup":"O+","phone":"01911000026","email":"donor.27@bloodbond.bd","division":"Rajshahi","district":"Pabna","area":"Pabna Sadar, Pabna","address":"House #27, Road #7, Pabna Sadar, Pabna","latitude":24.01995,"longitude":89.27095,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-07-01","nextEligibleDate":"2026-09-29","responseRate":86,"totalDonations":2},{"id":"185ad33b-2950-4397-8ca5-a111ace4a809","index":115,"name":"Mahmudullah Riyad","bloodGroup":"B+","phone":"01711111117","email":"mahmudullah.ctg@bloodbond.bd","division":"Chattogram","district":"Chattogram","area":"Agrabad Commercial Area","address":"Agrabad C/A, Chattogram","latitude":22.3248,"longitude":91.8126,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-07-07","nextEligibleDate":"2026-10-05","responseRate":90,"totalDonations":6},{"id":"ca033f1c-7020-4942-9bd4-52768dd13d82","index":116,"name":"Marium Dey","bloodGroup":"B+","phone":"01910000120","email":"newdonor.120@bloodlink.bd","division":"Rangpur","district":"Kurigram","area":"kurigram Sadar, kurigram","address":"House #1, Road #1, kurigram Sadar","latitude":25.78942,"longitude":89.6083,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"2026-04-04","nextEligibleDate":"2026-07-03","responseRate":88,"totalDonations":1},{"id":"0248df81-53ef-43d9-b3d2-fce8f3657316","index":117,"name":"Marium Sutradhar","bloodGroup":"AB+","phone":"01910000020","email":"newdonor.20@bloodlink.bd","division":"Chattogram","district":"Noakhali","area":"noakhali Sadar, noakhali","address":"House #21, Road #6, noakhali Sadar","latitude":22.88598,"longitude":91.07536,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-07-13","nextEligibleDate":"2026-10-11","responseRate":98,"totalDonations":1},{"id":"4df0d5c4-6001-4583-867e-ea1bdea0edbd","index":118,"name":"Maruf Barua","bloodGroup":"A+","phone":"01910000153","email":"newdonor.153@bloodlink.bd","division":"Rajshahi","district":"Rajshahi","area":"rajshahi Sadar, rajshahi","address":"House #34, Road #4, rajshahi Sadar","latitude":24.36171,"longitude":88.62935,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":99,"totalDonations":0},{"id":"b005dce2-26b9-42f5-a9f3-c8af8ff696f6","index":119,"name":"Maruf Modak","bloodGroup":"B-","phone":"01910000053","email":"newdonor.53@bloodlink.bd","division":"Rangpur","district":"Rangpur","area":"rangpur Sadar, rangpur","address":"House #54, Road #9, rangpur Sadar","latitude":25.74628,"longitude":89.29193,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":87,"totalDonations":0},{"id":"46c115dd-f049-4ef9-b3e8-e77b8607a0bf","index":120,"name":"Marufa Khan","bloodGroup":"A+","phone":"01511000040","email":"donor.41@bloodbond.bd","division":"Khulna","district":"Narail","area":"Narail Sadar, Narail","address":"House #41, Road #1, Narail Sadar, Narail","latitude":23.15984,"longitude":89.47821,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-06-17","nextEligibleDate":"2026-09-15","responseRate":80,"totalDonations":4},{"id":"31e6fe87-ef7e-459a-b3f2-94a68637f2bd","index":121,"name":"Mehedi Islam","bloodGroup":"B+","phone":"01611000087","email":"donor.88@bloodbond.bd","division":"Chattogram","district":"Bandarban","area":"Bandarban Sadar, Bandarban","address":"House #38, Road #8, Bandarban Sadar, Bandarban","latitude":22.16913,"longitude":92.22856,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-09-23","nextEligibleDate":"2026-12-22","responseRate":87,"totalDonations":3},{"id":"76f10e03-f32a-45fd-8747-8347765007ad","index":122,"name":"Mehedi Khan","bloodGroup":"B+","phone":"01911000008","email":"donor.9@bloodbond.bd","division":"Dhaka","district":"Gopalganj","area":"Gopalganj Sadar, Gopalganj","address":"House #9, Road #9, Gopalganj Sadar, Gopalganj","latitude":22.9711,"longitude":89.81693,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-10-12","nextEligibleDate":"2027-01-10","responseRate":88,"totalDonations":8},{"id":"814387d2-ccda-41a4-8ac5-32976a4a2c9d","index":123,"name":"Mehjabeen Datta","bloodGroup":"O+","phone":"01910000032","email":"newdonor.32@bloodlink.bd","division":"Rajshahi","district":"Joypurhat","area":"joypurhat Sadar, joypurhat","address":"House #33, Road #3, joypurhat Sadar","latitude":25.12506,"longitude":89.04595,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"2026-07-01","nextEligibleDate":"2026-09-29","responseRate":88,"totalDonations":2},{"id":"81589c86-a63e-473e-9557-8c61e6a1b0a9","index":124,"name":"Mehjabeen Tripura","bloodGroup":"O-","phone":"01910000132","email":"newdonor.132@bloodlink.bd","division":"Dhaka","district":"Tangail","area":"tangail Sadar, tangail","address":"House #13, Road #13, tangail Sadar","latitude":24.22801,"longitude":89.94239,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-03-23","nextEligibleDate":"2026-06-21","responseRate":78,"totalDonations":2},{"id":"1971d3f7-5a07-473c-bc98-1860150e8c84","index":125,"name":"Mili Bepari","bloodGroup":"B+","phone":"01910000146","email":"newdonor.146@bloodlink.bd","division":"Chattogram","district":"Brahmanbaria","area":"brahmanbaria Sadar, brahmanbaria","address":"House #27, Road #12, brahmanbaria Sadar","latitude":23.98478,"longitude":91.1317,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-03-09","nextEligibleDate":"2026-06-07","responseRate":92,"totalDonations":6},{"id":"5548e099-4583-4887-80a5-5c32e56335e5","index":126,"name":"Mili Ghosh","bloodGroup":"A+","phone":"01910000046","email":"newdonor.46@bloodlink.bd","division":"Barishal","district":"Pirojpur","area":"pirojpur Sadar, pirojpur","address":"House #47, Road #2, pirojpur Sadar","latitude":22.55635,"longitude":89.99846,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-06-17","nextEligibleDate":"2026-09-15","responseRate":80,"totalDonations":6},{"id":"8928217d-039f-4005-b7ee-3f361af42823","index":127,"name":"Milon Das","bloodGroup":"O+","phone":"01910000141","email":"newdonor.141@bloodlink.bd","division":"Dhaka","district":"Kishoreganj","area":"kishoreganj Sadar, kishoreganj","address":"House #22, Road #7, kishoreganj Sadar","latitude":24.45337,"longitude":90.78035,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":87,"totalDonations":0},{"id":"f5b3b553-67e3-4587-b1c1-c18401ba00c2","index":128,"name":"Milon Karmakar","bloodGroup":"B+","phone":"01910000041","email":"newdonor.41@bloodlink.bd","division":"Khulna","district":"Narail","area":"narail Sadar, narail","address":"House #42, Road #12, narail Sadar","latitude":23.16449,"longitude":89.50396,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":97,"totalDonations":0},{"id":"f33c016e-8168-4a70-8b78-aa4ac6f7fa75","index":129,"name":"Mina Dey","bloodGroup":"AB+","phone":"01910000184","email":"newdonor.184@bloodlink.bd","division":"Rangpur","district":"Kurigram","area":"kurigram Sadar, kurigram","address":"House #5, Road #5, kurigram Sadar","latitude":25.79113,"longitude":89.64277,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"2026-01-30","nextEligibleDate":"2026-04-30","responseRate":86,"totalDonations":4},{"id":"646509eb-99eb-46a5-8e83-3fc9503707fb","index":130,"name":"Mina Sutradhar","bloodGroup":"O+","phone":"01910000084","email":"newdonor.84@bloodlink.bd","division":"Chattogram","district":"Noakhali","area":"noakhali Sadar, noakhali","address":"House #25, Road #10, noakhali Sadar","latitude":22.88345,"longitude":91.1172,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-05-10","nextEligibleDate":"2026-08-08","responseRate":96,"totalDonations":4},{"id":"55554c88-db03-4419-ba30-e09a494856e9","index":131,"name":"Mithu Oraon","bloodGroup":"O+","phone":"01910000166","email":"newdonor.166@bloodlink.bd","division":"Khulna","district":"Bagerhat","area":"bagerhat Sadar, bagerhat","address":"House #47, Road #2, bagerhat Sadar","latitude":22.67652,"longitude":89.75875,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-02-17","nextEligibleDate":"2026-05-18","responseRate":90,"totalDonations":6},{"id":"6be3f234-f3a9-43a3-907a-ec2fba461ac5","index":132,"name":"Mithu Roy","bloodGroup":"B+","phone":"01910000066","email":"newdonor.66@bloodlink.bd","division":"Dhaka","district":"Gazipur","area":"gazipur Sadar, gazipur","address":"House #7, Road #7, gazipur Sadar","latitude":23.97521,"longitude":90.39288,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-05-28","nextEligibleDate":"2026-08-26","responseRate":78,"totalDonations":6},{"id":"a8a6be74-70ca-4fd5-a020-d0395fc02f41","index":133,"name":"Mitu Majumdar","bloodGroup":"O-","phone":"01910000104","email":"newdonor.104@bloodlink.bd","division":"Khulna","district":"Meherpur","area":"meherpur Sadar, meherpur","address":"House #45, Road #15, meherpur Sadar","latitude":23.7592,"longitude":88.60544,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"2026-04-20","nextEligibleDate":"2026-07-19","responseRate":94,"totalDonations":4},{"id":"25179baa-4cef-4a83-a3c8-42dd4bbf3817","index":134,"name":"Mitu Sutradhar","bloodGroup":"B+","phone":"01910000148","email":"newdonor.148@bloodlink.bd","division":"Chattogram","district":"Noakhali","area":"noakhali Sadar, noakhali","address":"House #29, Road #14, noakhali Sadar","latitude":22.84171,"longitude":91.1181,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-10-23","nextEligibleDate":"2027-01-21","responseRate":94,"totalDonations":8},{"id":"afc3c8ec-6532-470d-a7ac-29416d65fa1c","index":135,"name":"Mitu Tanchangya","bloodGroup":"AB+","phone":"01910000048","email":"newdonor.48@bloodlink.bd","division":"Barishal","district":"Jhalokati","area":"jhalokati Sadar, jhalokati","address":"House #49, Road #4, jhalokati Sadar","latitude":22.66853,"longitude":90.20643,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"2026-09-13","nextEligibleDate":"2026-12-12","responseRate":82,"totalDonations":8},{"id":"fbc789c0-4609-4f88-b3c6-9ffb471046e9","index":136,"name":"Mitu Tripura","bloodGroup":"O+","phone":"01910000004","email":"newdonor.4@bloodlink.bd","division":"Dhaka","district":"Tangail","area":"tangail Sadar, tangail","address":"House #5, Road #5, tangail Sadar","latitude":24.25479,"longitude":89.88886,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-07-29","nextEligibleDate":"2026-10-27","responseRate":82,"totalDonations":4},{"id":"db7fbde8-e65e-41a6-869a-77d2605cc48e","index":137,"name":"Mizanur Mahmud","bloodGroup":"B+","phone":"01311000035","email":"donor.36@bloodbond.bd","division":"Khulna","district":"Kushtia","area":"Kushtia Sadar, Kushtia","address":"House #36, Road #16, Kushtia Sadar, Kushtia","latitude":23.86638,"longitude":89.11199,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":95,"totalDonations":0},{"id":"9dd3fad1-92b5-45fb-a692-5480eb973c61","index":138,"name":"Mokhlesur Hasan","bloodGroup":"AB-","phone":"01311000077","email":"donor.78@bloodbond.bd","division":"Chattogram","district":"Chattogram","area":"Kotwali (Chattogram), Chattogram","address":"House #28, Road #18, Kotwali (Chattogram), Chattogram","latitude":22.3915,"longitude":91.80101,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"2026-10-03","nextEligibleDate":"2027-01-01","responseRate":97,"totalDonations":5},{"id":"f4c03171-f641-4246-a03c-622ce917aa03","index":139,"name":"Monira Biswas","bloodGroup":"AB-","phone":"01910000108","email":"newdonor.108@bloodlink.bd","division":"Barishal","district":"Patuakhali","area":"patuakhali Sadar, patuakhali","address":"House #49, Road #4, patuakhali Sadar","latitude":22.35315,"longitude":90.35712,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-09-23","nextEligibleDate":"2026-12-22","responseRate":98,"totalDonations":8},{"id":"8591d4c1-7b40-4789-b4b4-01bb88c85cad","index":140,"name":"Monira Majumdar","bloodGroup":"B+","phone":"01910000008","email":"newdonor.8@bloodlink.bd","division":"Dhaka","district":"Narsingdi","area":"narsingdi Sadar, narsingdi","address":"House #9, Road #9, narsingdi Sadar","latitude":23.93913,"longitude":90.74275,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"2026-10-23","nextEligibleDate":"2027-01-21","responseRate":86,"totalDonations":8},{"id":"1eb03608-8d95-4075-942e-27efd8abef0c","index":141,"name":"Monirul Mondol","bloodGroup":"O+","phone":"01811000031","email":"donor.32@bloodbond.bd","division":"Rajshahi","district":"Joypurhat","area":"Joypurhat Sadar, Joypurhat","address":"House #32, Road #12, Joypurhat Sadar, Joypurhat","latitude":25.07805,"longitude":89.04978,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":91,"totalDonations":0},{"id":"e51009f8-f6cf-4c12-8650-1d1971124b00","index":142,"name":"Mostafa Kamal","bloodGroup":"B+","phone":"01611000039","email":"donor.40@bloodbond.bd","division":"Khulna","district":"Meherpur","area":"Meherpur Sadar, Meherpur","address":"House #40, Road #20, Meherpur Sadar, Meherpur","latitude":23.74254,"longitude":88.5996,"availability":"TEMPORARILY_BUSY","verification":"VERIFIED","lastDonationDate":"2026-06-17","nextEligibleDate":"2026-09-15","responseRate":99,"totalDonations":3},{"id":"686584dc-44e9-46ea-8c8e-510fc16ada16","index":143,"name":"Mou Biswas","bloodGroup":"AB+","phone":"01910000076","email":"newdonor.76@bloodlink.bd","division":"Dhaka","district":"Shariatpur","area":"shariatpur Sadar, shariatpur","address":"House #17, Road #2, shariatpur Sadar","latitude":23.26174,"longitude":90.44757,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-05-18","nextEligibleDate":"2026-08-16","responseRate":88,"totalDonations":6},{"id":"deaf1d2c-71f5-4a0b-a847-5947dd474892","index":144,"name":"Mou Tanchangya","bloodGroup":"B+","phone":"01910000176","email":"newdonor.176@bloodlink.bd","division":"Barishal","district":"Jhalokati","area":"jhalokati Sadar, jhalokati","address":"House #57, Road #12, jhalokati Sadar","latitude":22.62081,"longitude":90.19931,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"2026-02-07","nextEligibleDate":"2026-05-08","responseRate":78,"totalDonations":6},{"id":"7fb78825-d48d-4506-a839-b1b71e7affeb","index":145,"name":"Mousumi Datta","bloodGroup":"AB+","phone":"01910000128","email":"newdonor.128@bloodlink.bd","division":"Mymensingh","district":"Sherpur","area":"sherpur Sadar, sherpur","address":"House #9, Road #9, sherpur Sadar","latitude":24.99933,"longitude":89.98856,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"2026-09-03","nextEligibleDate":"2026-12-02","responseRate":96,"totalDonations":8},{"id":"f1437fea-81fc-42a0-a855-16e86a284438","index":146,"name":"Mousumi Molla","bloodGroup":"O+","phone":"01910000028","email":"newdonor.28@bloodlink.bd","division":"Rajshahi","district":"Sirajganj","area":"sirajganj Sadar, sirajganj","address":"House #29, Road #14, sirajganj Sadar","latitude":24.47489,"longitude":89.68027,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-10-03","nextEligibleDate":"2027-01-01","responseRate":84,"totalDonations":8},{"id":"ccf84b01-39b3-4e7b-8937-bedad75671ac","index":147,"name":"Munira Rahman","bloodGroup":"B-","phone":"01511000076","email":"donor.77@bloodbond.bd","division":"Dhaka","district":"Kishoreganj","area":"Kishoreganj Sadar, Kishoreganj","address":"House #27, Road #17, Kishoreganj Sadar, Kishoreganj","latitude":24.4798,"longitude":90.78703,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-05-12","nextEligibleDate":"2026-08-10","responseRate":96,"totalDonations":4},{"id":"d0de8b1c-ead7-4e28-98ed-79ed4da1c468","index":148,"name":"Mustafizur Banu","bloodGroup":"O+","phone":"01311000053","email":"donor.54@bloodbond.bd","division":"Rangpur","district":"Dinajpur","area":"Dinajpur Sadar, Dinajpur","address":"House #4, Road #14, Dinajpur Sadar, Dinajpur","latitude":25.64055,"longitude":88.66888,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":93,"totalDonations":0},{"id":"fdc6f390-48a2-4013-bee6-1701450ffb0d","index":149,"name":"Nadia Oraon","bloodGroup":"AB+","phone":"01910000102","email":"newdonor.102@bloodlink.bd","division":"Khulna","district":"Bagerhat","area":"bagerhat Sadar, bagerhat","address":"House #43, Road #13, bagerhat Sadar","latitude":22.65286,"longitude":89.79675,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-04-22","nextEligibleDate":"2026-07-21","responseRate":92,"totalDonations":2},{"id":"b6351246-f5d0-44a7-86b8-7fd7668e8ece","index":150,"name":"Nadia Roy","bloodGroup":"O+","phone":"01910000002","email":"newdonor.2@bloodlink.bd","division":"Dhaka","district":"Gazipur","area":"gazipur Sadar, gazipur","address":"House #3, Road #3, gazipur Sadar","latitude":23.99815,"longitude":90.41879,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-07-31","nextEligibleDate":"2026-10-29","responseRate":80,"totalDonations":2},{"id":"5ef5ff9f-c9b4-4e98-b3a8-c4191ebedc94","index":151,"name":"Nafisa Uddin","bloodGroup":"O+","phone":"01511000058","email":"donor.59@bloodbond.bd","division":"Rangpur","district":"Panchagarh","area":"Panchagarh Sadar, Panchagarh","address":"House #9, Road #19, Panchagarh Sadar, Panchagarh","latitude":26.32242,"longitude":88.57728,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-08-23","nextEligibleDate":"2026-11-21","responseRate":98,"totalDonations":10},{"id":"764d8380-4821-4049-909f-7438b1343daa","index":152,"name":"Nargis Majumdar","bloodGroup":"O+","phone":"01910000136","email":"newdonor.136@bloodlink.bd","division":"Dhaka","district":"Narsingdi","area":"narsingdi Sadar, narsingdi","address":"House #17, Road #2, narsingdi Sadar","latitude":23.90716,"longitude":90.69105,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"2026-03-19","nextEligibleDate":"2026-06-17","responseRate":82,"totalDonations":6},{"id":"f550e081-aea4-40c3-babf-1b88abc38a3b","index":153,"name":"Nargis Tripura","bloodGroup":"B+","phone":"01910000036","email":"newdonor.36@bloodlink.bd","division":"Khulna","district":"Kushtia","area":"kushtia Sadar, kushtia","address":"House #37, Road #7, kushtia Sadar","latitude":23.92656,"longitude":89.10453,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-06-27","nextEligibleDate":"2026-09-25","responseRate":92,"totalDonations":6},{"id":"08c2b702-68cb-4c51-a8b8-46d5cb3bf04f","index":154,"name":"Nasima Afrin","bloodGroup":"AB+","phone":"01511000046","email":"donor.47@bloodbond.bd","division":"Barishal","district":"Barguna","area":"Barguna Sadar, Barguna","address":"House #47, Road #7, Barguna Sadar, Barguna","latitude":22.18623,"longitude":90.11346,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-06-11","nextEligibleDate":"2026-09-09","responseRate":86,"totalDonations":10},{"id":"3c4f1104-77e7-4979-afa0-290bf7feb256","index":155,"name":"Nasir Akter","bloodGroup":"AB+","phone":"01811000097","email":"donor.98@bloodbond.bd","division":"Khulna","district":"Jashore","area":"Jashore Sadar, Jashore","address":"House #48, Road #18, Jashore Sadar, Jashore","latitude":23.16524,"longitude":89.17656,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-09-13","nextEligibleDate":"2026-12-12","responseRate":97,"totalDonations":1},{"id":"203cebbd-d6ef-4dee-ad59-5ad4be7ae9c6","index":156,"name":"Nasir Shafiul","bloodGroup":"A+","phone":"01711000018","email":"donor.19@bloodbond.bd","division":"Chattogram","district":"Chandpur","area":"Chandpur Sadar, Chandpur","address":"House #19, Road #19, Chandpur Sadar, Chandpur","latitude":23.26142,"longitude":90.64845,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-10-02","nextEligibleDate":"2026-12-31","responseRate":98,"totalDonations":6},{"id":"1d0e440a-15f0-4bda-8c8b-21bfe1590fa1","index":157,"name":"Nasrin Dey","bloodGroup":"O-","phone":"01910000024","email":"newdonor.24@bloodlink.bd","division":"Chattogram","district":"Bandarban","area":"bandarban Sadar, bandarban","address":"House #25, Road #10, bandarban Sadar","latitude":22.21438,"longitude":92.24077,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"2026-07-09","nextEligibleDate":"2026-10-07","responseRate":80,"totalDonations":4},{"id":"fdc60440-6265-46f7-8439-7a28b2e616db","index":158,"name":"Nasrin Molla","bloodGroup":"A+","phone":"01910000124","email":"newdonor.124@bloodlink.bd","division":"Rangpur","district":"Thakurgaon","area":"thakurgaon Sadar, thakurgaon","address":"House #5, Road #5, thakurgaon Sadar","latitude":26.01498,"longitude":88.48918,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-03-31","nextEligibleDate":"2026-06-29","responseRate":92,"totalDonations":4},{"id":"70dc6585-4bdb-4e74-95f7-d473a10f4941","index":159,"name":"Nazmul Kamal","bloodGroup":"AB+","phone":"01311000071","email":"donor.72@bloodbond.bd","division":"Dhaka","district":"Narsingdi","area":"Narsingdi Sadar, Narsingdi","address":"House #22, Road #12, Narsingdi Sadar, Narsingdi","latitude":23.94467,"longitude":90.68901,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":91,"totalDonations":0},{"id":"502cf996-6140-429f-8c17-6ca1b5c49df1","index":160,"name":"Naznin Siddiqua","bloodGroup":"B+","phone":"01511000034","email":"donor.35@bloodbond.bd","division":"Khulna","district":"Satkhira","area":"Satkhira Sadar, Satkhira","address":"House #35, Road #15, Satkhira Sadar, Satkhira","latitude":22.68393,"longitude":89.0701,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-06-23","nextEligibleDate":"2026-09-21","responseRate":94,"totalDonations":10},{"id":"88dd18e5-1bf5-4d50-8eda-0a529791b64b","index":161,"name":"Nilu Oraon","bloodGroup":"B+","phone":"01910000198","email":"newdonor.198@bloodlink.bd","division":"Dhaka","district":"Manikganj","area":"manikganj Sadar, manikganj","address":"House #19, Road #4, manikganj Sadar","latitude":23.86713,"longitude":89.98181,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-09-03","nextEligibleDate":"2026-12-02","responseRate":78,"totalDonations":8},{"id":"f5ffe7a0-8394-4ccb-a9cf-0cf8d5813191","index":162,"name":"Nilu Roy","bloodGroup":"A+","phone":"01910000098","email":"newdonor.98@bloodlink.bd","division":"Khulna","district":"Jashore","area":"jashore Sadar, jashore","address":"House #39, Road #9, jashore Sadar","latitude":23.16416,"longitude":89.19454,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-10-03","nextEligibleDate":"2027-01-01","responseRate":88,"totalDonations":8},{"id":"9bb2805b-0c1f-4e73-a2e0-f1f3abe10d9c","index":163,"name":"Nipa Roy","bloodGroup":"AB-","phone":"01910000162","email":"newdonor.162@bloodlink.bd","division":"Khulna","district":"Jashore","area":"jashore Sadar, jashore","address":"House #43, Road #13, jashore Sadar","latitude":23.19272,"longitude":89.23436,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-02-21","nextEligibleDate":"2026-05-22","responseRate":86,"totalDonations":2},{"id":"5971e5e8-98fc-4818-92fb-c050c1f00316","index":164,"name":"Nipa Saha","bloodGroup":"B+","phone":"01910000062","email":"newdonor.62@bloodlink.bd","division":"Mymensingh","district":"Jamalpur","area":"jamalpur Sadar, jamalpur","address":"House #3, Road #3, jamalpur Sadar","latitude":24.91136,"longitude":89.96567,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-06-01","nextEligibleDate":"2026-08-30","responseRate":96,"totalDonations":2},{"id":"f167bdbc-01be-4937-add4-6dc60772dc7c","index":165,"name":"Noman Banik","bloodGroup":"O+","phone":"01910000191","email":"newdonor.191@bloodlink.bd","division":"Mymensingh","district":"Netrokona","area":"netrokona Sadar, netrokona","address":"House #12, Road #12, netrokona Sadar","latitude":24.89751,"longitude":90.71803,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":93,"totalDonations":0},{"id":"6339b9ee-a37d-45d2-ac4a-b39c9e39adbb","index":166,"name":"Noman Murmu","bloodGroup":"B+","phone":"01910000091","email":"newdonor.91@bloodlink.bd","division":"Rajshahi","district":"Pabna","area":"pabna Sadar, pabna","address":"House #32, Road #2, pabna Sadar","latitude":23.97964,"longitude":89.23976,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":81,"totalDonations":0},{"id":"7f271be8-095a-4d8d-9f8b-1478c34b0123","index":167,"name":"Noyon Karmakar","bloodGroup":"O+","phone":"01910000169","email":"newdonor.169@bloodlink.bd","division":"Khulna","district":"Narail","area":"narail Sadar, narail","address":"House #50, Road #5, narail Sadar","latitude":23.15746,"longitude":89.52894,"availability":"TEMPORARILY_BUSY","verification":"VERIFIED","lastDonationDate":"2026-06-23","nextEligibleDate":"2026-09-21","responseRate":93,"totalDonations":9},{"id":"3f98e6ff-0aaa-496e-95be-b4a4363979a3","index":168,"name":"Noyon Mong","bloodGroup":"A+","phone":"01910000069","email":"newdonor.69@bloodlink.bd","division":"Dhaka","district":"Faridpur","area":"faridpur Sadar, faridpur","address":"House #10, Road #10, faridpur Sadar","latitude":23.62256,"longitude":89.86747,"availability":"TEMPORARILY_BUSY","verification":"VERIFIED","lastDonationDate":"2026-06-23","nextEligibleDate":"2026-09-21","responseRate":81,"totalDonations":9},{"id":"7f24de5e-aeac-4d5e-ac1c-5f5557473654","index":169,"name":"Nurul Paul","bloodGroup":"B+","phone":"01910000119","email":"newdonor.119@bloodlink.bd","division":"Rangpur","district":"Gaibandha","area":"gaibandha Sadar, gaibandha","address":"House #60, Road #15, gaibandha Sadar","latitude":25.30532,"longitude":89.51976,"availability":"TEMPORARILY_BUSY","verification":"VERIFIED","lastDonationDate":"2026-06-23","nextEligibleDate":"2026-09-21","responseRate":87,"totalDonations":9},{"id":"30f76097-af6b-402b-b672-c60cd05f4534","index":170,"name":"Nurul Poddar","bloodGroup":"A+","phone":"01910000019","email":"newdonor.19@bloodlink.bd","division":"Chattogram","district":"Chandpur","area":"chandpur Sadar, chandpur","address":"House #20, Road #5, chandpur Sadar","latitude":23.25651,"longitude":90.63975,"availability":"TEMPORARILY_BUSY","verification":"VERIFIED","lastDonationDate":"2026-06-23","nextEligibleDate":"2026-09-21","responseRate":97,"totalDonations":9},{"id":"8a548411-8b34-47a3-9798-4bef2ff24505","index":171,"name":"Nusrat Jahan","bloodGroup":"O+","phone":"01711111112","email":"nusrat.wari@bloodbond.bd","division":"Dhaka","district":"Dhaka","area":"Tikatuli","address":"Tikatuli Bus Stand, Wari, Dhaka","latitude":23.718,"longitude":90.422,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":100,"totalDonations":0},{"id":"b9ff708f-233c-48ca-b204-e846314e7ae1","index":172,"name":"Nusrat Rabbani","bloodGroup":"O+","phone":"01911000080","email":"donor.81@bloodbond.bd","division":"Chattogram","district":"Feni","area":"Feni Sadar, Feni","address":"House #31, Road #1, Feni Sadar, Feni","latitude":23.0422,"longitude":91.42956,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-05-08","nextEligibleDate":"2026-08-06","responseRate":80,"totalDonations":8},{"id":"b780953e-e49b-4d41-b922-e4ee03f39d15","index":173,"name":"Pavel Bhattacharya","bloodGroup":"B+","phone":"01910000171","email":"newdonor.171@bloodlink.bd","division":"Barishal","district":"Barishal","area":"barishal Sadar, barishal","address":"House #52, Road #7, barishal Sadar","latitude":22.71749,"longitude":90.3754,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":95,"totalDonations":0},{"id":"5fd6441f-0e92-43bf-8f43-6f09f6be2701","index":174,"name":"Pavel Gazi","bloodGroup":"A+","phone":"01910000071","email":"newdonor.71@bloodlink.bd","division":"Dhaka","district":"Munshiganj","area":"munshiganj Sadar, munshiganj","address":"House #12, Road #12, munshiganj Sadar","latitude":23.52532,"longitude":90.54259,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":83,"totalDonations":0},{"id":"3e83c4bd-812f-4891-a29c-46fbeef233d0","index":175,"name":"Polash Bhattacharya","bloodGroup":"A+","phone":"01910000043","email":"newdonor.43@bloodlink.bd","division":"Barishal","district":"Barishal","area":"barishal Sadar, barishal","address":"House #44, Road #14, barishal Sadar","latitude":22.70731,"longitude":90.32741,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":99,"totalDonations":0},{"id":"4cbbdffa-3584-4e82-ad39-c6a734b839e4","index":176,"name":"Polash Chakma","bloodGroup":"B+","phone":"01910000143","email":"newdonor.143@bloodlink.bd","division":"Chattogram","district":"Cox's Bazar","area":"coxs bazar Sadar, coxs bazar","address":"House #24, Road #9, coxs-bazar Sadar","latitude":21.42041,"longitude":91.97789,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":89,"totalDonations":0},{"id":"6396359a-264e-46c0-9b0e-ee004119b063","index":177,"name":"Poli Sutradhar","bloodGroup":"A+","phone":"01910000180","email":"newdonor.180@bloodlink.bd","division":"Sylhet","district":"Sunamganj","area":"sunamganj Sadar, sunamganj","address":"House #1, Road #1, sunamganj Sadar","latitude":25.04863,"longitude":91.39139,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-02-03","nextEligibleDate":"2026-05-04","responseRate":82,"totalDonations":1},{"id":"bcc46f42-5761-4712-9c04-4a887c3b7c20","index":178,"name":"Poli Tanchangya","bloodGroup":"B-","phone":"01910000080","email":"newdonor.80@bloodlink.bd","division":"Chattogram","district":"Cumilla","area":"cumilla Sadar, cumilla","address":"House #21, Road #6, cumilla Sadar","latitude":23.48497,"longitude":91.16343,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"2026-05-14","nextEligibleDate":"2026-08-12","responseRate":92,"totalDonations":1},{"id":"357bd96e-7a6b-4a6f-89cc-3d696f7c8ec1","index":179,"name":"Prity Dey","bloodGroup":"O+","phone":"01910000056","email":"newdonor.56@bloodlink.bd","division":"Rangpur","district":"Kurigram","area":"kurigram Sadar, kurigram","address":"House #57, Road #12, kurigram Sadar","latitude":25.83295,"longitude":89.638,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"2026-06-07","nextEligibleDate":"2026-09-05","responseRate":90,"totalDonations":6},{"id":"db000d6f-7808-4c8a-af03-9be3ea54a05b","index":180,"name":"Prity Molla","bloodGroup":"AB+","phone":"01910000156","email":"newdonor.156@bloodlink.bd","division":"Rajshahi","district":"Sirajganj","area":"sirajganj Sadar, sirajganj","address":"House #37, Road #7, sirajganj Sadar","latitude":24.42576,"longitude":89.71452,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-02-27","nextEligibleDate":"2026-05-28","responseRate":80,"totalDonations":6},{"id":"40cd28a6-ebfe-4f0f-b1ed-574bd587f1a3","index":181,"name":"Priya Bepari","bloodGroup":"A+","phone":"01910000178","email":"newdonor.178@bloodlink.bd","division":"Sylhet","district":"Moulvibazar","area":"moulvibazar Sadar, moulvibazar","address":"House #59, Road #14, moulvibazar Sadar","latitude":24.50141,"longitude":91.80532,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-09-23","nextEligibleDate":"2026-12-22","responseRate":80,"totalDonations":8},{"id":"a4bf5778-86b3-4634-959e-7393bb03a740","index":182,"name":"Priya Ghosh","bloodGroup":"O-","phone":"01910000078","email":"newdonor.78@bloodlink.bd","division":"Chattogram","district":"Chattogram","area":"chattogram Sadar, chattogram","address":"House #19, Road #4, chattogram Sadar","latitude":22.33876,"longitude":91.8074,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-10-23","nextEligibleDate":"2027-01-21","responseRate":90,"totalDonations":8},{"id":"2e953f97-e935-4706-bf6b-bddbdd0e213d","index":183,"name":"Prodip Mong","bloodGroup":"O+","phone":"01910000165","email":"newdonor.165@bloodlink.bd","division":"Khulna","district":"Jhenaidah","area":"jhenaidah Sadar, jhenaidah","address":"House #46, Road #1, jhenaidah Sadar","latitude":23.53282,"longitude":89.1402,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":89,"totalDonations":0},{"id":"29155f40-e324-4414-86f1-1fbfa8068097","index":184,"name":"Prodip Sarker","bloodGroup":"B+","phone":"01910000065","email":"newdonor.65@bloodlink.bd","division":"Dhaka","district":"Dhaka","area":"dhaka Sadar, dhaka","address":"House #6, Road #6, dhaka Sadar","latitude":23.82273,"longitude":90.38951,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":99,"totalDonations":0},{"id":"7f5f9f0a-f246-4548-b069-448cc3e8d5db","index":185,"name":"Puja Bepari","bloodGroup":"O+","phone":"01910000114","email":"newdonor.114@bloodlink.bd","division":"Sylhet","district":"Moulvibazar","area":"moulvibazar Sadar, moulvibazar","address":"House #55, Road #10, moulvibazar Sadar","latitude":24.49431,"longitude":91.7753,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-04-10","nextEligibleDate":"2026-07-09","responseRate":82,"totalDonations":4},{"id":"78d25503-6455-4426-b30b-a8c4c18f0dfd","index":186,"name":"Puja Ghosh","bloodGroup":"B+","phone":"01910000014","email":"newdonor.14@bloodlink.bd","division":"Chattogram","district":"Chattogram","area":"chattogram Sadar, chattogram","address":"House #15, Road #15, chattogram Sadar","latitude":22.34504,"longitude":91.7935,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-07-19","nextEligibleDate":"2026-10-17","responseRate":92,"totalDonations":4},{"id":"9bef353c-6c57-4395-b9c8-f06d3c031452","index":187,"name":"Rabiul Karim","bloodGroup":"B+","phone":"01311000059","email":"donor.60@bloodbond.bd","division":"Rangpur","district":"Thakurgaon","area":"Thakurgaon Sadar, Thakurgaon","address":"House #10, Road #20, Thakurgaon Sadar, Thakurgaon","latitude":26.00885,"longitude":88.47813,"availability":"TEMPORARILY_BUSY","verification":"VERIFIED","lastDonationDate":"2026-06-17","nextEligibleDate":"2026-09-15","responseRate":99,"totalDonations":11},{"id":"7fe3429f-f4a6-4ed2-9a4c-2ab9e4b640cc","index":188,"name":"Rafi Mahmud","bloodGroup":"B+","phone":"01538851388","email":"itzrafiitz@gmail.com","division":"Dhaka","district":"Dhaka","area":"gulshan","address":"","latitude":null,"longitude":null,"availability":"AVAILABLE","verification":"UNVERIFIED","lastDonationDate":"1025-05-04","nextEligibleDate":"1025-08-02","responseRate":100,"totalDonations":0},{"id":"0d2da7d9-4fdc-4408-81e7-560d7ae96fa7","index":189,"name":"Rafiqul Murmu","bloodGroup":"AB+","phone":"01910000155","email":"newdonor.155@bloodlink.bd","division":"Rajshahi","district":"Pabna","area":"pabna Sadar, pabna","address":"House #36, Road #6, pabna Sadar","latitude":24.01003,"longitude":89.26438,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":79,"totalDonations":0},{"id":"e0eaa15f-c797-46a3-a354-36fa5ab8771b","index":190,"name":"Rafiqul Paul","bloodGroup":"O+","phone":"01910000055","email":"newdonor.55@bloodlink.bd","division":"Rangpur","district":"Gaibandha","area":"gaibandha Sadar, gaibandha","address":"House #56, Road #11, gaibandha Sadar","latitude":25.32469,"longitude":89.56222,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":89,"totalDonations":0},{"id":"0ae7ed30-9fdf-4299-b51b-267dcdb4c460","index":191,"name":"Raihan Gazi","bloodGroup":"AB+","phone":"01910000103","email":"newdonor.103@bloodlink.bd","division":"Khulna","district":"Chuadanga","area":"chuadanga Sadar, chuadanga","address":"House #44, Road #14, chuadanga Sadar","latitude":23.61228,"longitude":88.83053,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":93,"totalDonations":0},{"id":"6ad285fe-419e-4bb0-99b8-d9aad3191b86","index":192,"name":"Raihan Nath","bloodGroup":"O+","phone":"01910000003","email":"newdonor.3@bloodlink.bd","division":"Dhaka","district":"Narayanganj","area":"narayanganj Sadar, narayanganj","address":"House #4, Road #4, narayanganj Sadar","latitude":23.65168,"longitude":90.47867,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":81,"totalDonations":0},{"id":"66ab3c04-e308-45c4-89d9-8118f4569c0f","index":193,"name":"Rajon Bhattacharya","bloodGroup":"O+","phone":"01910000139","email":"newdonor.139@bloodlink.bd","division":"Dhaka","district":"Rajbari","area":"rajbari Sadar, rajbari","address":"House #20, Road #5, rajbari Sadar","latitude":23.74728,"longitude":89.67201,"availability":"TEMPORARILY_BUSY","verification":"VERIFIED","lastDonationDate":"2026-06-23","nextEligibleDate":"2026-09-21","responseRate":85,"totalDonations":9},{"id":"6fc2893c-9723-4322-a32b-65a0fe8ed4b9","index":194,"name":"Rajon Gazi","bloodGroup":"B+","phone":"01910000039","email":"newdonor.39@bloodlink.bd","division":"Khulna","district":"Chuadanga","area":"chuadanga Sadar, chuadanga","address":"House #40, Road #10, chuadanga Sadar","latitude":23.64986,"longitude":88.86883,"availability":"TEMPORARILY_BUSY","verification":"VERIFIED","lastDonationDate":"2026-06-23","nextEligibleDate":"2026-09-21","responseRate":95,"totalDonations":9},{"id":"521b37d9-63a2-439b-99ec-6b1c9e71cdfb","index":195,"name":"Rakibul Hossain","bloodGroup":"B+","phone":"01911000086","email":"donor.87@bloodbond.bd","division":"Chattogram","district":"Rangamati","area":"Rangamati Sadar, Rangamati","address":"House #37, Road #7, Rangamati Sadar, Rangamati","latitude":22.71211,"longitude":92.31607,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-05-02","nextEligibleDate":"2026-07-31","responseRate":86,"totalDonations":2},{"id":"5badb3a1-4e4d-4087-a1b0-6b83af890340","index":196,"name":"Rakibul Kamal","bloodGroup":"B+","phone":"01811000007","email":"donor.8@bloodbond.bd","division":"Dhaka","district":"Narsingdi","area":"Narsingdi Sadar, Narsingdi","address":"House #8, Road #8, Narsingdi Sadar, Narsingdi","latitude":23.8972,"longitude":90.7137,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"2026-10-13","nextEligibleDate":"2027-01-11","responseRate":87,"totalDonations":7},{"id":"5bcb7d97-ef85-4dcc-ab1a-0674d254631a","index":197,"name":"Rasel Banik","bloodGroup":"O+","phone":"01910000031","email":"newdonor.31@bloodlink.bd","division":"Rajshahi","district":"Chapai Nawabganj","area":"chapai nawabganj Sadar, chapai nawabganj","address":"House #32, Road #2, chapai-nawabganj Sadar","latitude":24.61236,"longitude":88.30547,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":87,"totalDonations":0},{"id":"e8664cae-55f7-4cdd-b69e-948f0e10b7b8","index":198,"name":"Rasel Nath","bloodGroup":"O-","phone":"01910000131","email":"newdonor.131@bloodlink.bd","division":"Dhaka","district":"Narayanganj","area":"narayanganj Sadar, narayanganj","address":"House #12, Road #12, narayanganj Sadar","latitude":23.60753,"longitude":90.52575,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":99,"totalDonations":0},{"id":"e48ce9b3-31bd-42d8-9c44-7da09d472cb9","index":199,"name":"Rashed Mong","bloodGroup":"AB+","phone":"01910000101","email":"newdonor.101@bloodlink.bd","division":"Khulna","district":"Jhenaidah","area":"jhenaidah Sadar, jhenaidah","address":"House #42, Road #12, jhenaidah Sadar","latitude":23.5728,"longitude":89.1801,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":91,"totalDonations":0},{"id":"e6520481-aba3-48a0-97b6-fa3b3413c317","index":200,"name":"Rashed Sarker","bloodGroup":"O+","phone":"01910000001","email":"newdonor.1@bloodlink.bd","division":"Dhaka","district":"Dhaka","area":"dhaka Sadar, dhaka","address":"House #2, Road #2, dhaka Sadar","latitude":23.78231,"longitude":90.43176,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":79,"totalDonations":0},{"id":"6d1718d4-73e0-41d6-9423-83c99063053f","index":201,"name":"Rashedul Haque","bloodGroup":"AB-","phone":"01811000025","email":"donor.26@bloodbond.bd","division":"Rajshahi","district":"Bogura","area":"Bogura Sadar, Bogura","address":"House #26, Road #6, Bogura Sadar, Bogura","latitude":24.86695,"longitude":89.40842,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":85,"totalDonations":0},{"id":"ee242c77-be06-4ac6-a362-a27f455b6441","index":202,"name":"Rashedul Khan","bloodGroup":"O+","phone":"01911000104","email":"donor.105@bloodbond.bd","division":"Khulna","district":"Narail","area":"Narail Sadar, Narail","address":"House #5, Road #5, Narail Sadar, Narail","latitude":23.20749,"longitude":89.52938,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-04-14","nextEligibleDate":"2026-07-13","responseRate":84,"totalDonations":8},{"id":"99032eb6-f680-4e64-8f3a-6382c5e1e150","index":203,"name":"Rehana Parvin","bloodGroup":"B+","phone":"01911000038","email":"donor.39@bloodbond.bd","division":"Khulna","district":"Chuadanga","area":"Chuadanga Sadar, Chuadanga","address":"House #39, Road #19, Chuadanga Sadar, Chuadanga","latitude":23.61455,"longitude":88.8136,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-09-12","nextEligibleDate":"2026-12-11","responseRate":98,"totalDonations":2},{"id":"92d53ce8-6822-4a31-ab99-f2b406aa6cb3","index":204,"name":"Ria Bepari","bloodGroup":"O+","phone":"01910000082","email":"newdonor.82@bloodlink.bd","division":"Chattogram","district":"Brahmanbaria","area":"brahmanbaria Sadar, brahmanbaria","address":"House #23, Road #8, brahmanbaria Sadar","latitude":23.94176,"longitude":91.08936,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-05-12","nextEligibleDate":"2026-08-10","responseRate":94,"totalDonations":2},{"id":"78c0799b-f073-462d-ab17-1cfe00a45e4b","index":205,"name":"Ria Chandra","bloodGroup":"AB+","phone":"01910000182","email":"newdonor.182@bloodlink.bd","division":"Rangpur","district":"Dinajpur","area":"dinajpur Sadar, dinajpur","address":"House #3, Road #3, dinajpur Sadar","latitude":25.63745,"longitude":88.60797,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-02-01","nextEligibleDate":"2026-05-02","responseRate":84,"totalDonations":2},{"id":"ea14a47b-fcd9-4b1b-a59e-ef6ecfa949b6","index":206,"name":"Ridoy Murmu","bloodGroup":"A-","phone":"01910000187","email":"newdonor.187@bloodlink.bd","division":"Rangpur","district":"Panchagarh","area":"panchagarh Sadar, panchagarh","address":"House #8, Road #8, panchagarh Sadar","latitude":26.36642,"longitude":88.56682,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-09-14","nextEligibleDate":"2026-12-13","responseRate":89,"totalDonations":7},{"id":"af749b51-3661-46ac-a625-e908f92b0ba4","index":207,"name":"Ridoy Paul","bloodGroup":"O+","phone":"01910000087","email":"newdonor.87@bloodlink.bd","division":"Chattogram","district":"Rangamati","area":"rangamati Sadar, rangamati","address":"House #28, Road #13, rangamati Sadar","latitude":22.70688,"longitude":92.29895,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-10-14","nextEligibleDate":"2027-01-12","responseRate":99,"totalDonations":7},{"id":"b4d0d248-7c18-4520-bc48-22f22d876a0b","index":208,"name":"Rinku Datta","bloodGroup":"B+","phone":"01910000064","email":"newdonor.64@bloodlink.bd","division":"Mymensingh","district":"Sherpur","area":"sherpur Sadar, sherpur","address":"House #5, Road #5, sherpur Sadar","latitude":25.04597,"longitude":90.0111,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"2026-05-30","nextEligibleDate":"2026-08-28","responseRate":98,"totalDonations":4},{"id":"d06cc86d-27db-4d01-8a82-70f3950fdff8","index":209,"name":"Rinku Tripura","bloodGroup":"O+","phone":"01910000164","email":"newdonor.164@bloodlink.bd","division":"Khulna","district":"Kushtia","area":"kushtia Sadar, kushtia","address":"House #45, Road #15, kushtia Sadar","latitude":23.87563,"longitude":89.1287,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-02-19","nextEligibleDate":"2026-05-20","responseRate":88,"totalDonations":4},{"id":"f25a1783-0700-48ca-ba07-5ce71f0a7f45","index":210,"name":"Ripa Oraon","bloodGroup":"B+","phone":"01910000038","email":"newdonor.38@bloodlink.bd","division":"Khulna","district":"Bagerhat","area":"bagerhat Sadar, bagerhat","address":"House #39, Road #9, bagerhat Sadar","latitude":22.62564,"longitude":89.80979,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-09-23","nextEligibleDate":"2026-12-22","responseRate":94,"totalDonations":8},{"id":"6a5de305-ff97-4dee-bb3a-0bb224979a27","index":211,"name":"Ripa Shil","bloodGroup":"O+","phone":"01910000138","email":"newdonor.138@bloodlink.bd","division":"Dhaka","district":"Madaripur","area":"madaripur Sadar, madaripur","address":"House #19, Road #4, madaripur Sadar","latitude":23.18988,"longitude":90.20482,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-08-24","nextEligibleDate":"2026-11-22","responseRate":84,"totalDonations":8},{"id":"2206a567-0f55-432d-b911-54f7b6595b6b","index":212,"name":"Ritu Oraon","bloodGroup":"A+","phone":"01910000070","email":"newdonor.70@bloodlink.bd","division":"Dhaka","district":"Manikganj","area":"manikganj Sadar, manikganj","address":"House #11, Road #11, manikganj Sadar","latitude":23.84155,"longitude":90.03135,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-05-24","nextEligibleDate":"2026-08-22","responseRate":82,"totalDonations":1},{"id":"89de7b9a-1891-4b34-aa72-79f0ef7dfa23","index":213,"name":"Ritu Shil","bloodGroup":"B+","phone":"01910000170","email":"newdonor.170@bloodlink.bd","division":"Khulna","district":"Magura","area":"magura Sadar, magura","address":"House #51, Road #6, magura Sadar","latitude":23.51043,"longitude":89.44763,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-02-13","nextEligibleDate":"2026-05-14","responseRate":94,"totalDonations":1},{"id":"3bd7acd2-a27f-4d3b-8ef0-28010813d78e","index":214,"name":"Riya Biswas","bloodGroup":"A+","phone":"01910000044","email":"newdonor.44@bloodlink.bd","division":"Barishal","district":"Patuakhali","area":"patuakhali Sadar, patuakhali","address":"House #45, Road #15, patuakhali Sadar","latitude":22.38706,"longitude":90.31933,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-06-19","nextEligibleDate":"2026-09-17","responseRate":78,"totalDonations":4},{"id":"e16b79c2-b728-4b99-a87e-111f32c63c68","index":215,"name":"Riya Tanchangya","bloodGroup":"B+","phone":"01910000144","email":"newdonor.144@bloodlink.bd","division":"Chattogram","district":"Cumilla","area":"cumilla Sadar, cumilla","address":"House #25, Road #10, cumilla Sadar","latitude":23.44084,"longitude":91.15797,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"2026-03-11","nextEligibleDate":"2026-06-09","responseRate":90,"totalDonations":4},{"id":"babae0aa-03d4-49fb-825a-14b3ceafa665","index":216,"name":"Robin Chakma","bloodGroup":"A-","phone":"01910000079","email":"newdonor.79@bloodlink.bd","division":"Chattogram","district":"Cox's Bazar","area":"coxs bazar Sadar, coxs bazar","address":"House #20, Road #5, coxs-bazar Sadar","latitude":21.40532,"longitude":92.01222,"availability":"TEMPORARILY_BUSY","verification":"VERIFIED","lastDonationDate":"2026-06-23","nextEligibleDate":"2026-09-21","responseRate":91,"totalDonations":9},{"id":"289cd7d5-5a27-4d75-aea4-b086e4f993c2","index":217,"name":"Robin Poddar","bloodGroup":"A+","phone":"01910000179","email":"newdonor.179@bloodlink.bd","division":"Sylhet","district":"Habiganj","area":"habiganj Sadar, habiganj","address":"House #60, Road #15, habiganj Sadar","latitude":24.39647,"longitude":91.43317,"availability":"TEMPORARILY_BUSY","verification":"VERIFIED","lastDonationDate":"2026-06-23","nextEligibleDate":"2026-09-21","responseRate":81,"totalDonations":9},{"id":"a56ce2e8-ea04-4c53-aacc-26d78dc2ffd7","index":218,"name":"Rokeya Ahmed","bloodGroup":"B+","phone":"01511000064","email":"donor.65@bloodbond.bd","division":"Dhaka","district":"Dhaka","area":"Wari, Dhaka","address":"House #15, Road #5, Wari, Dhaka","latitude":23.77743,"longitude":90.39082,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-05-24","nextEligibleDate":"2026-08-22","responseRate":84,"totalDonations":4},{"id":"05d69027-a217-4223-b9f8-3781c984ce2a","index":219,"name":"Roksana Biswas","bloodGroup":"B+","phone":"01910000012","email":"newdonor.12@bloodlink.bd","division":"Dhaka","district":"Shariatpur","area":"shariatpur Sadar, shariatpur","address":"House #13, Road #13, shariatpur Sadar","latitude":23.25255,"longitude":90.40825,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-07-21","nextEligibleDate":"2026-10-19","responseRate":90,"totalDonations":2},{"id":"a37ed016-9513-40a3-a90a-6ca683331f85","index":220,"name":"Roksana Tanchangya","bloodGroup":"O+","phone":"01910000112","email":"newdonor.112@bloodlink.bd","division":"Barishal","district":"Jhalokati","area":"jhalokati Sadar, jhalokati","address":"House #53, Road #8, jhalokati Sadar","latitude":22.63081,"longitude":90.17093,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"2026-04-12","nextEligibleDate":"2026-07-11","responseRate":80,"totalDonations":2},{"id":"48c44881-58fc-4e15-b297-5b814f7af5e4","index":221,"name":"Rony Paul","bloodGroup":"A+","phone":"01910000151","email":"newdonor.151@bloodlink.bd","division":"Chattogram","district":"Rangamati","area":"rangamati Sadar, rangamati","address":"House #32, Road #2, rangamati Sadar","latitude":22.73254,"longitude":92.27075,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":97,"totalDonations":0},{"id":"70110e9f-27a3-4270-a1ed-f1c3a9002a1a","index":222,"name":"Rony Poddar","bloodGroup":"O-","phone":"01910000051","email":"newdonor.51@bloodlink.bd","division":"Sylhet","district":"Habiganj","area":"habiganj Sadar, habiganj","address":"House #52, Road #7, habiganj Sadar","latitude":24.37427,"longitude":91.39218,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":85,"totalDonations":0},{"id":"a002aba3-0b60-4c4e-bbd6-c77e998bed03","index":223,"name":"Rubel Murmu","bloodGroup":"A+","phone":"01910000123","email":"newdonor.123@bloodlink.bd","division":"Rangpur","district":"Panchagarh","area":"panchagarh Sadar, panchagarh","address":"House #4, Road #4, panchagarh Sadar","latitude":26.3197,"longitude":88.57701,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":91,"totalDonations":0},{"id":"036917f2-ab71-4242-bb77-13a4cb42aca8","index":224,"name":"Rubel Paul","bloodGroup":"O-","phone":"01910000023","email":"newdonor.23@bloodlink.bd","division":"Chattogram","district":"Rangamati","area":"rangamati Sadar, rangamati","address":"House #24, Road #9, rangamati Sadar","latitude":22.75348,"longitude":92.32611,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":79,"totalDonations":0},{"id":"11344ed3-39b2-49d4-9f26-0329b78cfb79","index":225,"name":"Ruma Ahmed","bloodGroup":"A+","phone":"01711000096","email":"donor.97@bloodbond.bd","division":"Khulna","district":"Khulna","area":"Khulna Sadar, Khulna","address":"House #47, Road #17, Khulna Sadar, Khulna","latitude":22.83662,"longitude":89.50612,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-04-22","nextEligibleDate":"2026-07-21","responseRate":96,"totalDonations":1},{"id":"25a1856c-84c5-4cce-baf7-337df8e3a835","index":226,"name":"Ruma Yeasmin","bloodGroup":"A+","phone":"01311000017","email":"donor.18@bloodbond.bd","division":"Chattogram","district":"Brahmanbaria","area":"Brahmanbaria Sadar, Brahmanbaria","address":"House #18, Road #18, Brahmanbaria Sadar, Brahmanbaria","latitude":23.97983,"longitude":91.08729,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-10-03","nextEligibleDate":"2027-01-01","responseRate":97,"totalDonations":5},{"id":"236d481e-2ed5-45d5-a30b-61646c3ff361","index":227,"name":"Rumana Hossain","bloodGroup":"O+","phone":"01711000054","email":"donor.55@bloodbond.bd","division":"Rangpur","district":"Gaibandha","area":"Gaibandha Sadar, Gaibandha","address":"House #5, Road #15, Gaibandha Sadar, Gaibandha","latitude":25.34055,"longitude":89.5756,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-06-03","nextEligibleDate":"2026-09-01","responseRate":94,"totalDonations":6},{"id":"6a1d8dfe-380c-499f-8129-5e5e24a70bb0","index":228,"name":"Runa Roy","bloodGroup":"O+","phone":"01910000194","email":"newdonor.194@bloodlink.bd","division":"Dhaka","district":"Gazipur","area":"gazipur Sadar, gazipur","address":"House #15, Road #15, gazipur Sadar","latitude":24.00608,"longitude":90.44479,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-01-20","nextEligibleDate":"2026-04-20","responseRate":96,"totalDonations":4},{"id":"c8c779c5-efc7-47c8-8341-5747664fb717","index":229,"name":"Runa Saha","bloodGroup":"B+","phone":"01910000094","email":"newdonor.94@bloodlink.bd","division":"Rajshahi","district":"Natore","area":"natore Sadar, natore","address":"House #35, Road #5, natore Sadar","latitude":24.4149,"longitude":89.01641,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-04-30","nextEligibleDate":"2026-07-29","responseRate":84,"totalDonations":4},{"id":"d2bd5241-e5e8-4870-a73f-17c62f8f060d","index":230,"name":"Sabbir Miah","bloodGroup":"O+","phone":"01311000083","email":"donor.84@bloodbond.bd","division":"Chattogram","district":"Noakhali","area":"Noakhali Sadar, Noakhali","address":"House #34, Road #4, Noakhali Sadar, Noakhali","latitude":22.87173,"longitude":91.13227,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":83,"totalDonations":0},{"id":"c2214dce-cab8-4f3c-ae7e-088a844e4865","index":231,"name":"Sabbir Rahman (Dhanmondi Nearby)","bloodGroup":"O+","phone":"01711111115","email":"sabbir.dhanmondi@bloodbond.bd","division":"Dhaka","district":"Dhaka","area":"Dhanmondi 27","address":"Road 27, Dhanmondi, Dhaka","latitude":23.753,"longitude":90.373,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-07-07","nextEligibleDate":"2026-10-05","responseRate":88,"totalDonations":4},{"id":"e6c820a3-1fb5-4a23-b266-f7db3d0df0b9","index":232,"name":"Sabbir Sultana","bloodGroup":"O+","phone":"01511000004","email":"donor.5@bloodbond.bd","division":"Dhaka","district":"Faridpur","area":"Faridpur Sadar, Faridpur","address":"House #5, Road #5, Faridpur Sadar, Faridpur","latitude":23.57956,"longitude":89.86396,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-07-23","nextEligibleDate":"2026-10-21","responseRate":84,"totalDonations":4},{"id":"16d33705-f328-4d9a-8ff5-53b88249647a","index":233,"name":"Sabrina Talukder","bloodGroup":"O+","phone":"01711000030","email":"donor.31@bloodbond.bd","division":"Rajshahi","district":"Chapai Nawabganj","area":"Chapai Nawabganj Sadar, Chapai Nawabganj","address":"House #31, Road #11, Chapai Nawabganj Sadar, Chapai Nawabganj","latitude":24.57948,"longitude":88.30522,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-06-27","nextEligibleDate":"2026-09-25","responseRate":90,"totalDonations":6},{"id":"634da8ba-937a-4313-b276-a5aa165e4ef5","index":234,"name":"Sadia Jahan","bloodGroup":"B+","phone":"01311000011","email":"donor.12@bloodbond.bd","division":"Dhaka","district":"Shariatpur","area":"Shariatpur Sadar, Shariatpur","address":"House #12, Road #12, Shariatpur Sadar, Shariatpur","latitude":23.22108,"longitude":90.40585,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":91,"totalDonations":0},{"id":"c5bd141b-537c-4d78-aeb8-531c82e7a0fd","index":235,"name":"Sadia Uddin","bloodGroup":"B+","phone":"01711000090","email":"donor.91@bloodbond.bd","division":"Rajshahi","district":"Pabna","area":"Pabna Sadar, Pabna","address":"House #41, Road #11, Pabna Sadar, Pabna","latitude":23.97144,"longitude":89.22358,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-04-28","nextEligibleDate":"2026-07-27","responseRate":90,"totalDonations":6},{"id":"4f7b8f5d-9521-406e-891d-61e4c17b637f","index":236,"name":"Saiful Akter","bloodGroup":"B+","phone":"01611000033","email":"donor.34@bloodbond.bd","division":"Khulna","district":"Jashore","area":"Jashore Sadar, Jashore","address":"House #34, Road #14, Jashore Sadar, Jashore","latitude":23.13395,"longitude":89.21574,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":93,"totalDonations":0},{"id":"05b2c409-2e79-466c-a695-21a80831090b","index":237,"name":"Sakib Al Hasan","bloodGroup":"A+","phone":"01711111116","email":"sakib.mirpur@bloodbond.bd","division":"Dhaka","district":"Dhaka","area":"Mirpur 10","address":"Section 10, Mirpur, Dhaka","latitude":23.807,"longitude":90.3686,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-07-07","nextEligibleDate":"2026-10-05","responseRate":92,"totalDonations":3},{"id":"007787e9-8152-4158-a40f-74f0fae0cce6","index":238,"name":"Sakib Ferdous","bloodGroup":"O+","phone":"01311000005","email":"donor.6@bloodbond.bd","division":"Dhaka","district":"Manikganj","area":"Manikganj Sadar, Manikganj","address":"House #6, Road #6, Manikganj Sadar, Manikganj","latitude":23.83272,"longitude":90.01878,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":85,"totalDonations":0},{"id":"92c5499e-4b98-4141-acae-e1e4dd9638da","index":239,"name":"Sakib Sikder","bloodGroup":"O+","phone":"01711000084","email":"donor.85@bloodbond.bd","division":"Chattogram","district":"Lakshmipur","area":"Lakshmipur Sadar, Lakshmipur","address":"House #35, Road #5, Lakshmipur Sadar, Lakshmipur","latitude":22.93673,"longitude":90.87043,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"2026-05-04","nextEligibleDate":"2026-08-02","responseRate":84,"totalDonations":1},{"id":"4b6435eb-e183-4558-ba95-14b63e0fbc9a","index":240,"name":"Salina Afrin","bloodGroup":"O+","phone":"01711000078","email":"donor.79@bloodbond.bd","division":"Chattogram","district":"Cox's Bazar","area":"Cox's Bazar Sadar, Cox's Bazar","address":"House #29, Road #19, Cox's Bazar Sadar, Cox's Bazar","latitude":21.45973,"longitude":92.03004,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-10-02","nextEligibleDate":"2026-12-31","responseRate":98,"totalDonations":6},{"id":"c4416cfa-2bba-4bf7-8ab8-272a0dc6dc9c","index":241,"name":"Salma Khanam","bloodGroup":"O+","phone":"01511000028","email":"donor.29@bloodbond.bd","division":"Rajshahi","district":"Naogaon","area":"Naogaon Sadar, Naogaon","address":"House #29, Road #9, Naogaon Sadar, Naogaon","latitude":24.79167,"longitude":88.96614,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"2026-09-22","nextEligibleDate":"2026-12-21","responseRate":88,"totalDonations":4},{"id":"c728473a-9002-4f42-bc23-a74b63da474c","index":242,"name":"Samira Talukder","bloodGroup":"B+","phone":"01911000062","email":"donor.63@bloodbond.bd","division":"Mymensingh","district":"Netrokona","area":"Netrokona Sadar, Netrokona","address":"House #13, Road #3, Netrokona Sadar, Netrokona","latitude":24.83608,"longitude":90.72076,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-05-26","nextEligibleDate":"2026-08-24","responseRate":82,"totalDonations":2},{"id":"ca26bb92-3e33-4fb2-a2b8-f85c7bff25df","index":243,"name":"Shafiqul Hasan","bloodGroup":"AB+","phone":"01611000045","email":"donor.46@bloodbond.bd","division":"Barishal","district":"Pirojpur","area":"Pirojpur Sadar, Pirojpur","address":"House #46, Road #6, Pirojpur Sadar, Pirojpur","latitude":22.60826,"longitude":89.95265,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":85,"totalDonations":0},{"id":"6eb8a113-c5fe-443b-a7b2-03f3f263d5b8","index":244,"name":"Shahadat Ferdous","bloodGroup":"A-","phone":"01311000101","email":"donor.102@bloodbond.bd","division":"Khulna","district":"Bagerhat","area":"Bagerhat Sadar, Bagerhat","address":"House #2, Road #2, Bagerhat Sadar, Bagerhat","latitude":22.6784,"longitude":89.77904,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":81,"totalDonations":0},{"id":"ceddd9cd-8dfc-4f6f-9017-46d20f7b1855","index":245,"name":"Shahadat Hossain","bloodGroup":"O-","phone":"01511000022","email":"donor.23@bloodbond.bd","division":"Chattogram","district":"Rangamati","area":"Rangamati Sadar, Rangamati","address":"House #23, Road #3, Rangamati Sadar, Rangamati","latitude":22.76615,"longitude":92.31138,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-07-05","nextEligibleDate":"2026-10-03","responseRate":82,"totalDonations":10},{"id":"b01f781c-eb2c-4e2d-9139-a73ed5992960","index":246,"name":"Shahana Sheikh","bloodGroup":"A+","phone":"01711000042","email":"donor.43@bloodbond.bd","division":"Barishal","district":"Barishal","area":"Barishal Sadar, Barishal","address":"House #43, Road #3, Barishal Sadar, Barishal","latitude":22.70389,"longitude":90.31997,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"2026-06-15","nextEligibleDate":"2026-09-13","responseRate":82,"totalDonations":6},{"id":"f43323c2-f76c-4d09-bb0d-0c0c097de0e6","index":247,"name":"Shakil Bhuiyan","bloodGroup":"O-","phone":"01811000073","email":"donor.74@bloodbond.bd","division":"Dhaka","district":"Madaripur","area":"Madaripur Sadar, Madaripur","address":"House #24, Road #14, Madaripur Sadar, Madaripur","latitude":23.18962,"longitude":90.17634,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":93,"totalDonations":0},{"id":"00d09ba7-ffce-480c-b7c8-02297083808f","index":248,"name":"Shamima Bhuiyan","bloodGroup":"B+","phone":"01611000009","email":"donor.10@bloodbond.bd","division":"Dhaka","district":"Madaripur","area":"Madaripur Sadar, Madaripur","address":"House #10, Road #10, Madaripur Sadar, Madaripur","latitude":23.13284,"longitude":90.17258,"availability":"TEMPORARILY_BUSY","verification":"VERIFIED","lastDonationDate":"2026-06-17","nextEligibleDate":"2026-09-15","responseRate":89,"totalDonations":9},{"id":"421a9e7b-2c59-4ffa-8d4b-46f5d63fe832","index":249,"name":"Shamima Khatun","bloodGroup":"B+","phone":"01511000088","email":"donor.89@bloodbond.bd","division":"Rajshahi","district":"Rajshahi","area":"Boalia (Rajshahi), Rajshahi","address":"House #39, Road #9, Boalia (Rajshahi), Rajshahi","latitude":24.33288,"longitude":88.62631,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-09-22","nextEligibleDate":"2026-12-21","responseRate":88,"totalDonations":4},{"id":"f1992494-d297-4056-a849-b270243f6ccb","index":250,"name":"Shaon Das","bloodGroup":"A+","phone":"01910000045","email":"newdonor.45@bloodlink.bd","division":"Barishal","district":"Bhola","area":"bhola Sadar, bhola","address":"House #46, Road #1, bhola Sadar","latitude":22.6813,"longitude":90.65965,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":79,"totalDonations":0},{"id":"b09683c1-18f9-45d2-9fc7-54e6b8d6de80","index":251,"name":"Shaon Howlader","bloodGroup":"B+","phone":"01910000145","email":"newdonor.145@bloodlink.bd","division":"Chattogram","district":"Feni","area":"feni Sadar, feni","address":"House #26, Road #11, feni Sadar","latitude":23.02368,"longitude":91.39585,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":91,"totalDonations":0},{"id":"379dc77a-b565-435c-8563-6b5d30614981","index":252,"name":"Sharifa Oraon","bloodGroup":"O+","phone":"01910000006","email":"newdonor.6@bloodlink.bd","division":"Dhaka","district":"Manikganj","area":"manikganj Sadar, manikganj","address":"House #7, Road #7, manikganj Sadar","latitude":23.85918,"longitude":90.0092,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-07-27","nextEligibleDate":"2026-10-25","responseRate":84,"totalDonations":6},{"id":"e0b0bd60-207d-4410-a777-2b8f595cdcbf","index":253,"name":"Sharifa Shil","bloodGroup":"A-","phone":"01910000106","email":"newdonor.106@bloodlink.bd","division":"Khulna","district":"Magura","area":"magura Sadar, magura","address":"House #47, Road #2, magura Sadar","latitude":23.49203,"longitude":89.41189,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-04-18","nextEligibleDate":"2026-07-17","responseRate":96,"totalDonations":6},{"id":"ca059672-eeb4-47f4-9706-88f1af71b6f1","index":254,"name":"Sharmin Sultana","bloodGroup":"B+","phone":"01711000036","email":"donor.37@bloodbond.bd","division":"Khulna","district":"Jhenaidah","area":"Jhenaidah Sadar, Jhenaidah","address":"House #37, Road #17, Jhenaidah Sadar, Jhenaidah","latitude":23.51132,"longitude":89.13792,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-06-21","nextEligibleDate":"2026-09-19","responseRate":96,"totalDonations":1},{"id":"80bc8845-5714-4a63-8279-ee3f999167b2","index":255,"name":"Shirin Rahman","bloodGroup":"A+","phone":"01911000044","email":"donor.45@bloodbond.bd","division":"Barishal","district":"Bhola","area":"Bhola Sadar, Bhola","address":"House #45, Road #5, Bhola Sadar, Bhola","latitude":22.70376,"longitude":90.62258,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-06-13","nextEligibleDate":"2026-09-11","responseRate":84,"totalDonations":8},{"id":"23a054d1-12bb-403e-b76d-6b3569d3a86b","index":256,"name":"Shiuli Biswas","bloodGroup":"B+","phone":"01910000172","email":"newdonor.172@bloodlink.bd","division":"Barishal","district":"Patuakhali","area":"patuakhali Sadar, patuakhali","address":"House #53, Road #8, patuakhali Sadar","latitude":22.3375,"longitude":90.3323,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-02-11","nextEligibleDate":"2026-05-12","responseRate":96,"totalDonations":2},{"id":"9a8441bb-f1fe-4738-9321-4611bc92007d","index":257,"name":"Shiuli Majumdar","bloodGroup":"A+","phone":"01910000072","email":"newdonor.72@bloodlink.bd","division":"Dhaka","district":"Narsingdi","area":"narsingdi Sadar, narsingdi","address":"House #13, Road #13, narsingdi Sadar","latitude":23.954,"longitude":90.70538,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"2026-05-22","nextEligibleDate":"2026-08-20","responseRate":84,"totalDonations":2},{"id":"ff962c34-0f15-4555-995a-4d1ef0f12ca7","index":258,"name":"Shohag Biswas","bloodGroup":"O+","phone":"01910000140","email":"newdonor.140@bloodlink.bd","division":"Dhaka","district":"Shariatpur","area":"shariatpur Sadar, shariatpur","address":"House #21, Road #6, shariatpur Sadar","latitude":23.21589,"longitude":90.45752,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-03-15","nextEligibleDate":"2026-06-13","responseRate":86,"totalDonations":1},{"id":"13d289ef-5010-4581-8c2a-b8fb82e747cf","index":259,"name":"Shohag Majumdar","bloodGroup":"B+","phone":"01910000040","email":"newdonor.40@bloodlink.bd","division":"Khulna","district":"Meherpur","area":"meherpur Sadar, meherpur","address":"House #41, Road #11, meherpur Sadar","latitude":23.78877,"longitude":88.6451,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"2026-06-23","nextEligibleDate":"2026-09-21","responseRate":96,"totalDonations":1},{"id":"6850d128-93f4-4977-8bff-460eaebd9a93","index":260,"name":"Shoriful Akter","bloodGroup":"B+","phone":"01311000065","email":"donor.66@bloodbond.bd","division":"Dhaka","district":"Gazipur","area":"Gazipur Sadar, Gazipur","address":"House #16, Road #6, Gazipur Sadar, Gazipur","latitude":23.97056,"longitude":90.3929,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":85,"totalDonations":0},{"id":"1b1873b2-9843-477e-8097-8578ac0eb98b","index":261,"name":"Shuva Datta","bloodGroup":"A+","phone":"01910000096","email":"newdonor.96@bloodlink.bd","division":"Rajshahi","district":"Joypurhat","area":"joypurhat Sadar, joypurhat","address":"House #37, Road #7, joypurhat Sadar","latitude":25.10548,"longitude":89.00397,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"2026-04-28","nextEligibleDate":"2026-07-27","responseRate":86,"totalDonations":6},{"id":"3529ee08-8396-4d69-a75a-bb917632cf30","index":262,"name":"Shuva Tripura","bloodGroup":"O+","phone":"01910000196","email":"newdonor.196@bloodlink.bd","division":"Dhaka","district":"Tangail","area":"tangail Sadar, tangail","address":"House #17, Road #2, tangail Sadar","latitude":24.24684,"longitude":89.90183,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-01-18","nextEligibleDate":"2026-04-18","responseRate":98,"totalDonations":6},{"id":"3a6b83c7-650d-4a4d-a519-253460f0aa2b","index":263,"name":"Shuvo Howlader","bloodGroup":"AB+","phone":"01910000049","email":"newdonor.49@bloodlink.bd","division":"Sylhet","district":"Sylhet","area":"sylhet Sadar, sylhet","address":"House #50, Road #5, sylhet Sadar","latitude":24.89378,"longitude":91.85448,"availability":"TEMPORARILY_BUSY","verification":"VERIFIED","lastDonationDate":"2026-06-23","nextEligibleDate":"2026-09-21","responseRate":83,"totalDonations":9},{"id":"9b1abb74-18d9-4f1a-8bd4-8fd5ea531e87","index":264,"name":"Shuvo Modak","bloodGroup":"B+","phone":"01910000149","email":"newdonor.149@bloodlink.bd","division":"Chattogram","district":"Lakshmipur","area":"lakshmipur Sadar, lakshmipur","address":"House #30, Road #15, lakshmipur Sadar","latitude":22.94411,"longitude":90.83894,"availability":"TEMPORARILY_BUSY","verification":"VERIFIED","lastDonationDate":"2026-06-23","nextEligibleDate":"2026-09-21","responseRate":95,"totalDonations":9},{"id":"92b1a349-b596-49ad-98dc-6e3e53d39db7","index":265,"name":"Sohag Banik","bloodGroup":"B+","phone":"01910000063","email":"newdonor.63@bloodlink.bd","division":"Mymensingh","district":"Netrokona","area":"netrokona Sadar, netrokona","address":"House #4, Road #4, netrokona Sadar","latitude":24.86006,"longitude":90.7451,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":97,"totalDonations":0},{"id":"710f7793-8ad5-48e1-8b9f-be154fc8dac9","index":266,"name":"Sohag Nath","bloodGroup":"O+","phone":"01910000163","email":"newdonor.163@bloodlink.bd","division":"Khulna","district":"Satkhira","area":"satkhira Sadar, satkhira","address":"House #44, Road #14, satkhira Sadar","latitude":22.72888,"longitude":89.09562,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":87,"totalDonations":0},{"id":"70f8050c-9e25-4551-b017-f8f3307ad683","index":267,"name":"Sohel Barua","bloodGroup":"B+","phone":"01910000121","email":"newdonor.121@bloodlink.bd","division":"Rangpur","district":"Nilphamari","area":"nilphamari Sadar, nilphamari","address":"House #2, Road #2, nilphamari Sadar","latitude":25.95428,"longitude":88.83856,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":89,"totalDonations":0},{"id":"aa6435da-1dc9-459d-a81a-cc375b8a4219","index":268,"name":"Sohel Modak","bloodGroup":"AB+","phone":"01910000021","email":"newdonor.21@bloodlink.bd","division":"Chattogram","district":"Lakshmipur","area":"lakshmipur Sadar, lakshmipur","address":"House #22, Road #7, lakshmipur Sadar","latitude":22.92031,"longitude":90.83508,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":99,"totalDonations":0},{"id":"5ce1dd71-4b30-4bf6-8ee4-a730fa24c39a","index":269,"name":"Sufia Roy","bloodGroup":"AB+","phone":"01910000130","email":"newdonor.130@bloodlink.bd","division":"Dhaka","district":"Gazipur","area":"gazipur Sadar, gazipur","address":"House #11, Road #11, gazipur Sadar","latitude":24.02217,"longitude":90.43004,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-03-25","nextEligibleDate":"2026-06-23","responseRate":98,"totalDonations":1},{"id":"c50af86e-51c5-46a6-802f-c06454ad02ae","index":270,"name":"Sufia Saha","bloodGroup":"O+","phone":"01910000030","email":"newdonor.30@bloodlink.bd","division":"Rajshahi","district":"Natore","area":"natore Sadar, natore","address":"House #31, Road #1, natore Sadar","latitude":24.39803,"longitude":89.02052,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-07-03","nextEligibleDate":"2026-10-01","responseRate":86,"totalDonations":1},{"id":"03612ba7-b00a-4839-9966-5eb3d89e4a67","index":271,"name":"Sultana Khan","bloodGroup":"AB+","phone":"01711000072","email":"donor.73@bloodbond.bd","division":"Dhaka","district":"Gopalganj","area":"Gopalganj Sadar, Gopalganj","address":"House #23, Road #13, Gopalganj Sadar, Gopalganj","latitude":23.02459,"longitude":89.80618,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-05-16","nextEligibleDate":"2026-08-14","responseRate":92,"totalDonations":1},{"id":"e8b7aae2-25fa-4bd8-8474-a0e135026329","index":272,"name":"Suma Dey","bloodGroup":"O+","phone":"01910000088","email":"newdonor.88@bloodlink.bd","division":"Chattogram","district":"Bandarban","area":"bandarban Sadar, bandarban","address":"House #29, Road #14, bandarban Sadar","latitude":22.20601,"longitude":92.19839,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"2026-10-13","nextEligibleDate":"2027-01-11","responseRate":78,"totalDonations":8},{"id":"31056d47-b0ae-4194-84b5-bc92b5bf28fc","index":273,"name":"Suma Molla","bloodGroup":"B-","phone":"01910000188","email":"newdonor.188@bloodlink.bd","division":"Rangpur","district":"Thakurgaon","area":"thakurgaon Sadar, thakurgaon","address":"House #9, Road #9, thakurgaon Sadar","latitude":26.02254,"longitude":88.45224,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-09-13","nextEligibleDate":"2026-12-12","responseRate":90,"totalDonations":8},{"id":"d44fbbe2-b210-4229-9e77-c08af9468327","index":274,"name":"Sumaiya Islam","bloodGroup":"A-","phone":"01311000023","email":"donor.24@bloodbond.bd","division":"Chattogram","district":"Bandarban","area":"Bandarban Sadar, Bandarban","address":"House #24, Road #4, Bandarban Sadar, Bandarban","latitude":22.22611,"longitude":92.2384,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":83,"totalDonations":0},{"id":"159387a8-6bb1-42c3-bac6-16e2a1d50a75","index":275,"name":"Sumaiya Parvin","bloodGroup":"B-","phone":"01711000102","email":"donor.103@bloodbond.bd","division":"Khulna","district":"Chuadanga","area":"Chuadanga Sadar, Chuadanga","address":"House #3, Road #3, Chuadanga Sadar, Chuadanga","latitude":23.67137,"longitude":88.84299,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-04-16","nextEligibleDate":"2026-07-15","responseRate":82,"totalDonations":6},{"id":"cf8ed6f1-839d-4ddc-8432-52a7693c3b03","index":276,"name":"Sumi Ghosh","bloodGroup":"O+","phone":"01910000142","email":"newdonor.142@bloodlink.bd","division":"Chattogram","district":"Chattogram","area":"chattogram Sadar, chattogram","address":"House #23, Road #8, chattogram Sadar","latitude":22.38384,"longitude":91.76564,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-03-13","nextEligibleDate":"2026-06-11","responseRate":88,"totalDonations":2},{"id":"d30dd7c6-b75c-4f64-b9e4-7acf50abad97","index":277,"name":"Sumi Shil","bloodGroup":"A+","phone":"01910000042","email":"newdonor.42@bloodlink.bd","division":"Khulna","district":"Magura","area":"magura Sadar, magura","address":"House #43, Road #13, magura Sadar","latitude":23.46023,"longitude":89.39458,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-06-21","nextEligibleDate":"2026-09-19","responseRate":98,"totalDonations":2},{"id":"46228100-d9b2-4ad4-b5bf-21bd0d79b9c8","index":278,"name":"Sumon Howlader","bloodGroup":"AB-","phone":"01910000081","email":"newdonor.81@bloodlink.bd","division":"Chattogram","district":"Feni","area":"feni Sadar, feni","address":"House #22, Road #7, feni Sadar","latitude":23.04153,"longitude":91.36904,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":93,"totalDonations":0},{"id":"26ae4a47-30d5-44d6-a336-96c5d53a5eb4","index":279,"name":"Sumon Modak","bloodGroup":"A+","phone":"01910000181","email":"newdonor.181@bloodlink.bd","division":"Rangpur","district":"Rangpur","area":"rangpur Sadar, rangpur","address":"House #2, Road #2, rangpur Sadar","latitude":25.72125,"longitude":89.25256,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":83,"totalDonations":0},{"id":"e8abb7fe-d4b8-4e7c-a000-41e90db68ed1","index":280,"name":"Suraiya Parvin","bloodGroup":"A+","phone":"01511000070","email":"donor.71@bloodbond.bd","division":"Dhaka","district":"Munshiganj","area":"Munshiganj Sadar, Munshiganj","address":"House #21, Road #11, Munshiganj Sadar, Munshiganj","latitude":23.54701,"longitude":90.49954,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"2026-05-18","nextEligibleDate":"2026-08-16","responseRate":90,"totalDonations":10},{"id":"2ba9d09f-a230-4f4a-813a-e2c2c9b908ac","index":281,"name":"Tahmina Begum","bloodGroup":"A+","phone":"01611000015","email":"donor.16@bloodbond.bd","division":"Chattogram","district":"Cumilla","area":"Cumilla Sadar, Cumilla","address":"House #16, Road #16, Cumilla Sadar, Cumilla","latitude":23.47699,"longitude":91.14567,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":95,"totalDonations":0},{"id":"c40817c1-f2d8-4dee-84dd-b93321d98740","index":282,"name":"Tahmina Talukder","bloodGroup":"A+","phone":"01511000094","email":"donor.95@bloodbond.bd","division":"Rajshahi","district":"Chapai Nawabganj","area":"Chapai Nawabganj Sadar, Chapai Nawabganj","address":"House #45, Road #15, Chapai Nawabganj Sadar, Chapai Nawabganj","latitude":24.57362,"longitude":88.24355,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-04-24","nextEligibleDate":"2026-07-23","responseRate":94,"totalDonations":10},{"id":"dd96b542-f65a-4fe6-a8c7-bb9bcb495f4d","index":283,"name":"Tahsin Sheikh","bloodGroup":"O-","phone":"01911000074","email":"donor.75@bloodbond.bd","division":"Dhaka","district":"Rajbari","area":"Rajbari Sadar, Rajbari","address":"House #25, Road #15, Rajbari Sadar, Rajbari","latitude":23.78765,"longitude":89.63892,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-05-14","nextEligibleDate":"2026-08-12","responseRate":94,"totalDonations":2},{"id":"5ea3399c-a7b6-42ae-9e07-d2e4c6f89cd3","index":284,"name":"Tamanna Marma","bloodGroup":"B-","phone":"01910000026","email":"newdonor.26@bloodlink.bd","division":"Rajshahi","district":"Bogura","area":"bogura Sadar, bogura","address":"House #27, Road #12, bogura Sadar","latitude":24.82618,"longitude":89.35968,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-07-07","nextEligibleDate":"2026-10-05","responseRate":82,"totalDonations":6},{"id":"e0d0abd3-ed0c-4b35-93d2-66bf1969e97a","index":285,"name":"Tamanna Saha","bloodGroup":"A+","phone":"01910000126","email":"newdonor.126@bloodlink.bd","division":"Mymensingh","district":"Jamalpur","area":"jamalpur Sadar, jamalpur","address":"House #7, Road #7, jamalpur Sadar","latitude":24.95748,"longitude":89.93094,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-03-29","nextEligibleDate":"2026-06-27","responseRate":94,"totalDonations":6},{"id":"2c8c2b71-1e45-4fe7-9d22-27af3c94a084","index":286,"name":"Tamim Iqbal","bloodGroup":"AB+","phone":"01711111118","email":"tamim.sylhet@bloodbond.bd","division":"Sylhet","district":"Sylhet","area":"Zindabazar Point","address":"Zindabazar, Sylhet","latitude":24.8949,"longitude":91.8687,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-07-07","nextEligibleDate":"2026-10-05","responseRate":95,"totalDonations":7},{"id":"b4dac8a2-703e-4484-ae46-f040749a7430","index":287,"name":"Tania Sutradhar","bloodGroup":"B+","phone":"01910000116","email":"newdonor.116@bloodlink.bd","division":"Sylhet","district":"Sunamganj","area":"sunamganj Sadar, sunamganj","address":"House #57, Road #12, sunamganj Sadar","latitude":25.05281,"longitude":91.42299,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-04-08","nextEligibleDate":"2026-07-07","responseRate":84,"totalDonations":6},{"id":"2d548ca3-99bb-4fdd-a29a-879e17be85f6","index":288,"name":"Tania Tanchangya","bloodGroup":"A+","phone":"01910000016","email":"newdonor.16@bloodlink.bd","division":"Chattogram","district":"Cumilla","area":"cumilla Sadar, cumilla","address":"House #17, Road #2, cumilla Sadar","latitude":23.48162,"longitude":91.20425,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"2026-07-17","nextEligibleDate":"2026-10-15","responseRate":94,"totalDonations":6},{"id":"d2079061-63d1-4b0d-86ae-87e60200ee9d","index":289,"name":"Tanveer Chakma","bloodGroup":"AB+","phone":"01910000047","email":"newdonor.47@bloodlink.bd","division":"Barishal","district":"Barguna","area":"barguna Sadar, barguna","address":"House #48, Road #3, barguna Sadar","latitude":22.15986,"longitude":90.15045,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-09-14","nextEligibleDate":"2026-12-13","responseRate":81,"totalDonations":7},{"id":"b45f5f52-9ad6-44a5-9fa3-4209b86ebc87","index":290,"name":"Tanveer Poddar","bloodGroup":"B+","phone":"01910000147","email":"newdonor.147@bloodlink.bd","division":"Chattogram","district":"Chandpur","area":"chandpur Sadar, chandpur","address":"House #28, Road #13, chandpur Sadar","latitude":23.22995,"longitude":90.69469,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-10-24","nextEligibleDate":"2027-01-22","responseRate":93,"totalDonations":7},{"id":"d9b3bbf6-9b8f-4632-9b8f-c5c5eba371f5","index":291,"name":"Tanvir Ahmed","bloodGroup":"O+","phone":"01711111111","email":"tanvir.wari@bloodbond.bd","division":"Dhaka","district":"Dhaka","area":"Rankin Street, Wari","address":"Khilgaon, Dhaka","latitude":23.73232,"longitude":90.40469,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-06-17","nextEligibleDate":"2026-09-15","responseRate":98,"totalDonations":6},{"id":"3738492a-0076-4d51-b363-6264c8454364","index":292,"name":"Tanvir Begum","bloodGroup":"O+","phone":"01811000079","email":"donor.80@bloodbond.bd","division":"Chattogram","district":"Cumilla","area":"Cumilla Sadar, Cumilla","address":"House #30, Road #20, Cumilla Sadar, Cumilla","latitude":23.497,"longitude":91.20818,"availability":"TEMPORARILY_BUSY","verification":"VERIFIED","lastDonationDate":"2026-06-17","nextEligibleDate":"2026-09-15","responseRate":99,"totalDonations":7},{"id":"fabf4827-ccd0-4ee9-99ca-99824017ccd5","index":293,"name":"Tareq Haque","bloodGroup":"B+","phone":"01311000089","email":"donor.90@bloodbond.bd","division":"Rajshahi","district":"Bogura","area":"Bogura Sadar, Bogura","address":"House #40, Road #10, Bogura Sadar, Bogura","latitude":24.8128,"longitude":89.37184,"availability":"TEMPORARILY_BUSY","verification":"VERIFIED","lastDonationDate":"2026-06-17","nextEligibleDate":"2026-09-15","responseRate":89,"totalDonations":5},{"id":"361f4272-5f4d-4959-83ed-166578c38cb8","index":294,"name":"Tareq Sheikh","bloodGroup":"B+","phone":"01511000010","email":"donor.11@bloodbond.bd","division":"Dhaka","district":"Rajbari","area":"Rajbari Sadar, Rajbari","address":"House #11, Road #11, Rajbari Sadar, Rajbari","latitude":23.73047,"longitude":89.62083,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-07-17","nextEligibleDate":"2026-10-15","responseRate":90,"totalDonations":10},{"id":"f518af3b-04a5-4227-8a57-91b770646df1","index":295,"name":"Tariqul Ferdous","bloodGroup":"A+","phone":"01611000069","email":"donor.70@bloodbond.bd","division":"Dhaka","district":"Manikganj","area":"Manikganj Sadar, Manikganj","address":"House #20, Road #10, Manikganj Sadar, Manikganj","latitude":23.86131,"longitude":89.97082,"availability":"TEMPORARILY_BUSY","verification":"VERIFIED","lastDonationDate":"2026-06-17","nextEligibleDate":"2026-09-15","responseRate":89,"totalDonations":9},{"id":"764f1b58-aeb4-45a1-9cb3-55906e19f186","index":296,"name":"Taslima Rabbani","bloodGroup":"O-","phone":"01711000048","email":"donor.49@bloodbond.bd","division":"Sylhet","district":"Sylhet","area":"Zindabazar (Kotwali), Sylhet","address":"House #49, Road #9, Zindabazar (Kotwali), Sylhet","latitude":24.92961,"longitude":91.87249,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-09-02","nextEligibleDate":"2026-12-01","responseRate":88,"totalDonations":1},{"id":"561f720b-5dad-40f9-bc29-8d4e62e5cbae","index":297,"name":"Tomal Haldar","bloodGroup":"O+","phone":"01910000061","email":"newdonor.61@bloodlink.bd","division":"Mymensingh","district":"Mymensingh","area":"mymensingh Sadar, mymensingh","address":"House #2, Road #2, mymensingh Sadar","latitude":24.7563,"longitude":90.44144,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":95,"totalDonations":0},{"id":"10e817b0-f530-4494-a2b8-b2fe8ed353f8","index":298,"name":"Tomal Sarker","bloodGroup":"B-","phone":"01910000161","email":"newdonor.161@bloodlink.bd","division":"Khulna","district":"Khulna","area":"khulna Sadar, khulna","address":"House #42, Road #12, khulna Sadar","latitude":22.83686,"longitude":89.5513,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":85,"totalDonations":0},{"id":"9aa69511-eb86-486e-a1c5-c26639f85ceb","index":299,"name":"Touhid Banik","bloodGroup":"A+","phone":"01910000127","email":"newdonor.127@bloodlink.bd","division":"Mymensingh","district":"Netrokona","area":"netrokona Sadar, netrokona","address":"House #8, Road #8, netrokona Sadar","latitude":24.85192,"longitude":90.70347,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-09-04","nextEligibleDate":"2026-12-03","responseRate":95,"totalDonations":7},{"id":"2a59a9bb-6093-4f27-b3b3-16abe46a5674","index":300,"name":"Touhid Murmu","bloodGroup":"AB-","phone":"01910000027","email":"newdonor.27@bloodlink.bd","division":"Rajshahi","district":"Pabna","area":"pabna Sadar, pabna","address":"House #28, Road #13, pabna Sadar","latitude":24.02502,"longitude":89.20925,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-10-04","nextEligibleDate":"2027-01-02","responseRate":83,"totalDonations":7},{"id":"c3d8b8a2-b5aa-4b2d-89d0-9cb04f4340e4","index":301,"name":"Towhidur Karim","bloodGroup":"O+","phone":"01611000027","email":"donor.28@bloodbond.bd","division":"Rajshahi","district":"Sirajganj","area":"Sirajganj Sadar, Sirajganj","address":"House #28, Road #8, Sirajganj Sadar, Sirajganj","latitude":24.45936,"longitude":89.73568,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-09-23","nextEligibleDate":"2026-12-22","responseRate":87,"totalDonations":3},{"id":"91833e18-0ef7-4dbb-9e23-7183a784ea53","index":302,"name":"Tushar Paul","bloodGroup":"AB+","phone":"01910000183","email":"newdonor.183@bloodlink.bd","division":"Rangpur","district":"Gaibandha","area":"gaibandha Sadar, gaibandha","address":"House #4, Road #4, gaibandha Sadar","latitude":25.35243,"longitude":89.52547,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":85,"totalDonations":0},{"id":"ef0ac09d-5247-4023-911a-e01afb412f22","index":303,"name":"Tushar Poddar","bloodGroup":"O+","phone":"01910000083","email":"newdonor.83@bloodlink.bd","division":"Chattogram","district":"Chandpur","area":"chandpur Sadar, chandpur","address":"House #24, Road #9, chandpur Sadar","latitude":23.20941,"longitude":90.66325,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":95,"totalDonations":0},{"id":"ebf98492-635e-41d0-b6cd-2d3efcae1b0a","index":304,"name":"Zahid Barua","bloodGroup":"O-","phone":"01910000185","email":"newdonor.185@bloodlink.bd","division":"Rangpur","district":"Nilphamari","area":"nilphamari Sadar, nilphamari","address":"House #6, Road #6, nilphamari Sadar","latitude":25.90728,"longitude":88.88028,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":87,"totalDonations":0},{"id":"b27de791-b35c-442b-866b-1b1c5ec65fe5","index":305,"name":"Zahid Modak","bloodGroup":"O+","phone":"01910000085","email":"newdonor.85@bloodlink.bd","division":"Chattogram","district":"Lakshmipur","area":"lakshmipur Sadar, lakshmipur","address":"House #26, Road #11, lakshmipur Sadar","latitude":22.96726,"longitude":90.86913,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":97,"totalDonations":0},{"id":"300b6e48-9c1c-4e0e-9245-9ae8adc3c335","index":306,"name":"Zahid Mondol","bloodGroup":"A+","phone":"01311000095","email":"donor.96@bloodbond.bd","division":"Rajshahi","district":"Joypurhat","area":"Joypurhat Sadar, Joypurhat","address":"House #46, Road #16, Joypurhat Sadar, Joypurhat","latitude":25.08515,"longitude":88.9927,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":95,"totalDonations":0},{"id":"048c0f23-0848-41c7-9faa-706241c331c2","index":307,"name":"Zahid Rabbani","bloodGroup":"A+","phone":"01511000016","email":"donor.17@bloodbond.bd","division":"Chattogram","district":"Feni","area":"Feni Sadar, Feni","address":"House #17, Road #17, Feni Sadar, Feni","latitude":23.03477,"longitude":91.36694,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-07-11","nextEligibleDate":"2026-10-09","responseRate":96,"totalDonations":4},{"id":"6bd20020-3c52-4722-8f81-b4eb653b39ca","index":308,"name":"Zahirul Das","bloodGroup":"B+","phone":"01910000013","email":"newdonor.13@bloodlink.bd","division":"Dhaka","district":"Kishoreganj","area":"kishoreganj Sadar, kishoreganj","address":"House #14, Road #14, kishoreganj Sadar","latitude":24.41918,"longitude":90.76478,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":91,"totalDonations":0},{"id":"7087a2bd-72ac-4a28-8cc1-58a95a096186","index":309,"name":"Zahirul Howlader","bloodGroup":"O+","phone":"01910000113","email":"newdonor.113@bloodlink.bd","division":"Sylhet","district":"Sylhet","area":"sylhet Sadar, sylhet","address":"House #54, Road #9, sylhet Sadar","latitude":24.92081,"longitude":91.84699,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":81,"totalDonations":0},{"id":"abe3a540-6ce3-4e74-a0d7-9aa85c6315a9","index":310,"name":"Zillur Mondol","bloodGroup":"B+","phone":"01611000063","email":"donor.64@bloodbond.bd","division":"Mymensingh","district":"Sherpur","area":"Sherpur Sadar, Sherpur","address":"House #14, Road #4, Sherpur Sadar, Sherpur","latitude":24.98577,"longitude":90.00049,"availability":"AVAILABLE","verification":"PENDING","lastDonationDate":"Never / >4 months ago","nextEligibleDate":"Now eligible","responseRate":83,"totalDonations":0},{"id":"218e101d-9fed-46eb-b639-df66b803a064","index":311,"name":"Zubair Haque","bloodGroup":"O+","phone":"01611000057","email":"donor.58@bloodbond.bd","division":"Rangpur","district":"Lalmonirhat","area":"Lalmonirhat Sadar, Lalmonirhat","address":"House #8, Road #18, Lalmonirhat Sadar, Lalmonirhat","latitude":25.98074,"longitude":89.31319,"availability":"AVAILABLE","verification":"VERIFIED","lastDonationDate":"2026-08-24","nextEligibleDate":"2026-11-22","responseRate":97,"totalDonations":9}];
+    let activeBloodGroup = 'ALL';
+
+    function init() {
+      renderDonors(ALL_DONORS);
+    }
+
+    function renderDonors(donors) {
+      const grid = document.getElementById('donorsGrid');
+      document.getElementById('visibleCount').textContent = donors.length;
+
+      if (donors.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <h3>No blood donors found</h3>
+            <p>Try broadening your search or resetting filters to find matching donors.</p>
+            <button class="btn btn-outline" style="margin-top:14px;" onclick="resetFilters()">Reset All Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = donors.map(d => {
+        let statusBadge = '';
+        if (d.availability === 'AVAILABLE') {
+          statusBadge = '<span class="status-badge available"><span class="status-dot"></span> Ready to Donate</span>';
+        } else if (d.availability === 'TEMPORARILY_BUSY') {
+          statusBadge = '<span class="status-badge busy"><span class="status-dot"></span> Temporarily Busy</span>';
+        } else {
+          statusBadge = '<span class="status-badge cooldown"><span class="status-dot"></span> In Cooldown</span>';
+        }
+
+        const initials = d.name.split(' ').map(n => n[0]).slice(0, 2).join('');
+
+        return `
+          <div class="donor-card">
+            <div class="card-top">
+              <div class="donor-identity">
+                <div class="donor-avatar">${initials}</div>
+                <div class="donor-name-area">
+                  <h4>
+                    ${escapeHtml(d.name)}
+                    ${d.verification === 'VERIFIED' ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="#3b82f6" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>' : ''}
+                  </h4>
+                  <p>${escapeHtml(d.district)}, ${escapeHtml(d.division)}</p>
+                </div>
+              </div>
+              <div class="blood-badge">${d.bloodGroup}</div>
+            </div>
+
+            <div class="card-body">
+              <div class="info-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>${escapeHtml(d.area || d.district)}</span>
+              </div>
+              <div class="info-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <strong>${escapeHtml(d.phone)}</strong>
+              </div>
+
+              <div>${statusBadge}</div>
+
+              <div class="performance-bar">
+                <span>Response: ${d.responseRate}%</span>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width: ${d.responseRate}%"></div>
+                </div>
+                <span>${d.totalDonations} donations</span>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <a href="tel:${d.phone}" class="btn-call">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                Call
+              </a>
+              <button class="btn-copy" onclick="copyPhone('${d.phone}')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                Copy
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectBloodGroup(group) {
+      activeBloodGroup = group;
+      document.querySelectorAll('.blood-chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.blood === group);
+      });
+      onFilterChange();
+    }
+
+    function onDivisionChange() {
+      const division = document.getElementById('divisionSelect').value;
+      const districtSelect = document.getElementById('districtSelect');
+
+      if (division === 'ALL') {
+        const allDistricts = Array.from(new Set(ALL_DONORS.map(d => d.district))).sort();
+        districtSelect.innerHTML = '<option value="ALL">All Districts</option>' +
+          allDistricts.map(d => `<option value="${d}">${d}</option>`).join('');
+      } else {
+        const filteredDistricts = Array.from(
+          new Set(ALL_DONORS.filter(d => d.division === division).map(d => d.district))
+        ).sort();
+        districtSelect.innerHTML = '<option value="ALL">All Districts in ' + division + '</option>' +
+          filteredDistricts.map(d => `<option value="${d}">${d}</option>`).join('');
+      }
+
+      onFilterChange();
+    }
+
+    function onFilterChange() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const division = document.getElementById('divisionSelect').value;
+      const district = document.getElementById('districtSelect').value;
+      const status = document.getElementById('statusSelect').value;
+      const sortBy = document.getElementById('sortBy').value;
+
+      let filtered = ALL_DONORS.filter(d => {
+        // Blood group filter
+        if (activeBloodGroup !== 'ALL' && d.bloodGroup !== activeBloodGroup) {
+          return false;
+        }
+
+        // Division filter
+        if (division !== 'ALL' && d.division !== division) {
+          return false;
+        }
+
+        // District filter
+        if (district !== 'ALL' && d.district !== district) {
+          return false;
+        }
+
+        // Status filter
+        if (status === 'AVAILABLE' && d.availability !== 'AVAILABLE') return false;
+        if (status === 'TEMPORARILY_BUSY' && d.availability !== 'TEMPORARILY_BUSY') return false;
+        if (status === 'COOLDOWN' && (d.availability === 'AVAILABLE' || d.availability === 'TEMPORARILY_BUSY')) return false;
+
+        // Search text
+        if (query) {
+          const matchName = d.name.toLowerCase().includes(query);
+          const matchPhone = d.phone.includes(query);
+          const matchDistrict = d.district.toLowerCase().includes(query);
+          const matchArea = (d.area || '').toLowerCase().includes(query);
+          const matchBlood = d.bloodGroup.toLowerCase().includes(query);
+          if (!matchName && !matchPhone && !matchDistrict && !matchArea && !matchBlood) {
+            return false;
+          }
+        }
+
+        return true;
+      });
+
+      // Sorting
+      if (sortBy === 'response') {
+        filtered.sort((a, b) => b.responseRate - a.responseRate);
+      } else if (sortBy === 'donations') {
+        filtered.sort((a, b) => b.totalDonations - a.totalDonations);
+      } else if (sortBy === 'name') {
+        filtered.sort((a, b) => a.name.localeCompare(b.name));
+      } else if (sortBy === 'district') {
+        filtered.sort((a, b) => a.district.localeCompare(b.district));
+      }
+
+      renderDonors(filtered);
+    }
+
+    function resetFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('divisionSelect').value = 'ALL';
+      document.getElementById('statusSelect').value = 'ALL';
+      document.getElementById('sortBy').value = 'response';
+      onDivisionChange();
+      selectBloodGroup('ALL');
+    }
+
+    function copyPhone(phone) {
+      navigator.clipboard.writeText(phone).then(() => {
+        showToast('Phone number ' + phone + ' copied!');
+      }).catch(() => {
+        showToast('Phone: ' + phone);
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    function openVscodeModal() {
+      document.getElementById('vscodeModal').classList.add('open');
+    }
+    function closeVscodeModal() {
+      document.getElementById('vscodeModal').classList.remove('open');
+    }
+
+    function openDonorModal(donorId) {
+      const d = ALL_DONORS.find(x => x.id === donorId);
+      if (!d) return;
+      document.getElementById('modalDonorName').textContent = d.name;
+      document.getElementById('modalDonorBody').innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <span style="font-size:1.4rem; font-weight:800; color:#dc2626;">Blood Group: ${d.bloodGroup}</span>
+          <span class="status-badge ${d.availability === 'AVAILABLE' ? 'available' : 'busy'}">${d.availability}</span>
+        </div>
+        <div style="line-height:1.8; font-size:0.92rem;">
+          <p><strong>Phone:</strong> <a href="tel:${d.phone}" style="color:#0284c7;">${d.phone}</a></p>
+          <p><strong>Email:</strong> ${d.email || 'N/A'}</p>
+          <p><strong>Location:</strong> ${d.area}, ${d.district}, ${d.division}</p>
+          <p><strong>Address:</strong> ${d.address || 'Central Sadar'}</p>
+          <p><strong>Last Donation Date:</strong> ${d.lastDonationDate}</p>
+          <p><strong>Next Eligible Date:</strong> ${d.nextEligibleDate}</p>
+          <p><strong>Total Lifetime Donations:</strong> ${d.totalDonations} bags</p>
+          <p><strong>Response Rate:</strong> ${d.responseRate}%</p>
+        </div>
+      `;
+      document.getElementById('donorModal').classList.add('open');
+    }
+    function closeDonorModal() {
+      document.getElementById('donorModal').classList.remove('open');
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      return text.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+      }[m]));
+    }
+
+    window.onclick = function(e) {
+      if (e.target.classList.contains('modal-backdrop')) {
+        e.target.classList.remove('open');
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
